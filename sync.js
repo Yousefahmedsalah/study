@@ -93,5 +93,5 @@
   document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") schedule(1); });
   window.addEventListener("storage",function(e){ if(e.key===KEY||e.key===BASE){ base=read(BASE); schedule(1); } });
   setInterval(function(){ if(document.visibilityState==="visible") sync(); },5000);
-  fetch("sync-config.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("Config missing"); return r.json(); }).then(function(c){ config=c; schedule(1); }).catch(function(){ status("تعذّر الاتصال"); });
+  fetch("sync-config.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("Config missing"); return r.json(); }).then(function(c){ config=c; schedule(1); }).catch(function(){ /* لا يوجد إعداد مزامنة على هذا الموقع: نخفي الزر */ clearTimeout(timer); button.remove(); });
 })();
