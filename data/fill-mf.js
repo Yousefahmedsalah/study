@@ -5,17 +5,17 @@ window.FILL("manuf",[
 {id:"m1",title:"Introduction & Cutting Tools",ar:"مقدمة وأدوات القطع",lec:"ملف الأسئلة 01",mins:60,
  explain:[
   {h:"سرعة القطع",p:r`$$V=\frac{\pi D N}{1000}\;\text{m/min}$$ $D$ بالـmm و$N$ بالـrpm. زمن تشغيل بسيط = المسافة ÷ (التغذية × السرعة الدورانية).`},
-  {h:"مواد أدوات القطع",p:r`<b>HSS</b> (فولاذ سريع): مقاوم للصدمات ويقبل الشحذ لكنه يفقد hardness عند حرارة منخفضة نسبياً.<br><b>Carbide</b> (كربيد): harder ويتحمل حرارة أعلى وسرعات أعلى لكنه brittle (discontinuous، لا يناسب القطع المتقطع بدون عناية).<br><b>الشرط</b>: حرارة القطع يجب أن تبقى أقل من حرارة الـhardness الحرجة للأداة (hot hardness).`},
-  {h:"chips وعمر الأداة",p:r`أنواع chips: <b>continuous</b> (ductile materials، سرعة عالية)، <b>discontinuous</b> (brittle materials)، <b>built-up edge</b> (حافة متراكمة بسرعة منخفضة).<br>معادلة تايلور: $$V\,T^{\,n}=C$$ ($n\approx0.1\text{–}0.15$ لـHSS ، $0.2\text{–}0.5$ للكربيد). positive rake angle تقلل قوة القطع وزاوية الـclearance تمنع الاحتكاك.`}
+  {h:"مواد أدوات القطع",p:r`<b>HSS</b> (فولاذ سريع): مقاوم للصدمات ويقبل الشحذ لكنه يفقد صلادته عند حرارة منخفضة نسبياً.<br><b>Carbide</b> (كربيد): أصلب ويتحمل حرارة أعلى وسرعات أعلى لكنه هش (discontinuous، لا يناسب القطع المتقطع بدون عناية).<br><b>الشرط</b>: حرارة القطع يجب أن تبقى أقل من حرارة الصلادة الحرجة للأداة (hot hardness).`},
+  {h:"الرايش وعمر الأداة",p:r`أنواع الرايش: <b>continuous</b> (مواد مطيلة، سرعة عالية)، <b>discontinuous</b> (مواد هشة)، <b>built-up edge</b> (حافة متراكمة بسرعة منخفضة).<br>معادلة تايلور: $$V\,T^{\,n}=C$$ ($n\approx0.1\text{–}0.15$ لـHSS ، $0.2\text{–}0.5$ للكربيد). زاوية الجرف (rake) الموجبة تقلل قوة القطع وزاوية الخلوص تمنع الاحتكاك.`}
  ],
- summary:[r`$V=\dfrac{\pi DN}{1000}$ m/min`,r`تايلور: $VT^n=C$`,"الكربيد harder وأسرع من HSS لكن أكثر brittle."],
+ summary:[r`$V=\dfrac{\pi DN}{1000}$ m/min`,r`تايلور: $VT^n=C$`,"الكربيد أصلب وأسرع من HSS لكن أهش."],
  examples:[
   {title:"Taylor tool life",src:"Standard pattern (Cutting tools)",problem:r`A tool lasts $60\,\text{min}$ at a cutting speed of $100\,\text{m/min}$. With $n=0.25$, find the tool life at $80\,\text{m/min}$.`,
    steps:[["① معادلة",r`$V_1T_1^n=V_2T_2^n\Rightarrow T_2=T_1\left(\dfrac{V_1}{V_2}\right)^{1/n}$`],["② حساب",r`$T_2=60\cdot(1.25)^4=146.5\,\text{min}$`]],answer:r`$T_2\approx146.5\,\text{min}$`}
  ],
  practice:[
-  {q:"Explain why the cutting temperature must be lower than the critical (hot-hardness) temperature of the tool material.",src:"Concept (past midterm)",ans:"فوق هذه الحرارة تفقد الأداة hardnessا وتبلى بسرعة."},
-  {q:"Compare HSS and carbide tools in hardness, toughness and cutting speed.",src:"Concept",ans:"الكربيد harder وأسرع وأكثر brittle؛ HSS أقل hardness وأكثر tough وأرخص."}
+  {q:"Explain why the cutting temperature must be lower than the critical (hot-hardness) temperature of the tool material.",src:"Concept (past midterm)",ans:"فوق هذه الحرارة تفقد الأداة صلادتها وتبلى بسرعة."},
+  {q:"Compare HSS and carbide tools in hardness, toughness and cutting speed.",src:"Concept",ans:"الكربيد أصلب وأسرع وأهش؛ HSS أقل صلادة وأمتن وأرخص."}
  ]},
 {id:"m2",title:"Center Lathe",ar:"المخرطة (Center Lathe)",lec:"ملف الأسئلة 02",mins:80,
  explain:[
@@ -35,7 +35,7 @@ window.FILL("manuf",[
 {id:"m3",title:"Milling Machines",ar:"ماكينات الفريزة",lec:"ملف الأسئلة 03",mins:80,
  explain:[
   {h:"الأنواع والعمليات",p:r`Horizontal / vertical / universal. العمليات: slab (plain) milling، face milling، end milling، slotting، gang milling، gear cutting (بالـ dividing head). التثبيت: vise، T-slots، dividing head.`},
-  {h:"الحسابات",p:r`$V=\dfrac{\pi DN}{1000}$ ، تغذية الطاولة $F=f_z\,z\,N$ (mm/min) ، $MRR=w\,d\,F$.<br><b>Up milling</b> (conventional): دوران القاطع عكس اتجاه التغذية، chips يبدأ رقيقاً ويكبر. <b>Down milling</b> (climb): بنفس الاتجاه، يحتاج ماكينة بلا clearance (backlash).`},
+  {h:"الحسابات",p:r`$V=\dfrac{\pi DN}{1000}$ ، تغذية الطاولة $F=f_z\,z\,N$ (mm/min) ، $MRR=w\,d\,F$.<br><b>Up milling</b> (conventional): دوران القاطع عكس اتجاه التغذية، الرايش يبدأ رقيقاً ويكبر. <b>Down milling</b> (climb): بنفس الاتجاه، يحتاج ماكينة بلا خلوص (backlash).`},
   {h:"التقسيم البسيط (Simple indexing)",p:r`لتقسيم $N$ أجزاء: عدد لفات المقبض $=\dfrac{40}{N}$ (نسبة الدودة 40:1) ويُحوّل الكسر لثقوب على قرص التقسيم.`}
  ],
  summary:[r`$F=f_zzN$ ، $MRR=wdF$`,r`Simple indexing: $\dfrac{40}{N}$ لفة`,"Up milling مقابل down milling."],
@@ -45,7 +45,7 @@ window.FILL("manuf",[
  ],
  practice:[
   {q:"Illustrate with neat sketches how the milling cutter is clamped and rotated on the horizontal milling machine.",src:"Past midterm (Summer 2023)",ans:"ارسم arbor مع spacers وcutter ومفتاح (key) وصامولة ربط ودعم arbor."},
-  {q:"Compare up milling and down milling.",src:"Concept",ans:"Up: chip رقيق ثم سميك، القوة ترفع القطعة. Down: chip سميك ثم رقيق، يضغط القطعة للأسفل، يحتاج بلا backlash."}
+  {q:"Compare up milling and down milling.",src:"Concept",ans:"Up: رايش رقيق ثم سميك، القوة ترفع القطعة. Down: رايش سميك ثم رقيق، يضغط القطعة للأسفل، يحتاج بلا backlash."}
  ]},
 {id:"m4",title:"Grinding Machines",ar:"ماكينات التجليخ",lec:"ملف الأسئلة 04",mins:70,
  explain:[
@@ -77,10 +77,10 @@ window.FILL("manuf",[
  ]},
 {id:"m6",title:"Drilling Machines",ar:"ماكينات الثقب",lec:"ملف الأسئلة 06",mins:60,
  explain:[
-  {h:"المثقاب والعمليات",p:r`Twist drill: point angle عادة $118^{\circ}$ ، ثقب الحلزون للchip. العمليات: drilling، reaming (تشطيب)، boring، counterboring، countersinking، spot facing، tapping.`},
+  {h:"المثقاب والعمليات",p:r`Twist drill: زاوية الرأس عادة $118^{\circ}$ ، ثقب الحلزون للرايش. العمليات: drilling، reaming (تشطيب)، boring، counterboring، countersinking، spot facing، tapping.`},
   {h:"الحسابات",p:r`$V=\dfrac{\pi DN}{1000}$ ، $MRR=\dfrac{\pi D^2}{4}\,f\,N$ ، زمن الثقب $t=\dfrac{L+0.3D}{f\,N}$ حيث $0.3D$ مسافة الاقتراب (طرف المثقاب).`,tip:"في الثقب العميق استعمل سائل تبريد وأخرج المثقاب دورياً (peck drilling)."}
  ],
- summary:["point angle 118°.",r`$t=\dfrac{L+0.3D}{fN}$`,"Reaming للتشطيب والدقة."],
+ summary:["زاوية الرأس 118°.",r`$t=\dfrac{L+0.3D}{fN}$`,"Reaming للتشطيب والدقة."],
  examples:[
   {title:"Drilling time and MRR",src:"Standard pattern (Drilling)",problem:r`A $12\,\text{mm}$ drill runs at $500\,\text{rpm}$ with feed $0.15\,\text{mm/rev}$ to drill a $30\,\text{mm}$ deep hole. Find the cutting speed, the time and the MRR.`,
    steps:[["① سرعة",r`$V=\dfrac{\pi\cdot12\cdot500}{1000}=18.85\,\text{m/min}$`],["② زمن",r`$t=\dfrac{30+3.6}{0.15\cdot500}=0.448\,\text{min}$`],["③ MRR",r`$\dfrac{\pi\cdot12^2}{4}\cdot0.15\cdot500=8482\,\text{mm}^3/\text{min}$`]],answer:r`$V=18.85\,\text{m/min},\;t=0.448\,\text{min},\;MRR=8482\,\text{mm}^3/\text{min}$`}
@@ -92,16 +92,16 @@ window.FILL("manuf",[
 {id:"m7",title:"Forming Fundamentals",ar:"أساسيات التشكيل (Flow Stress)",lec:"ملف الأسئلة 07",mins:70,
  explain:[
   {h:"الإجهاد والانفعال الحقيقيان",p:r`$$\sigma=\frac{F}{A},\qquad\varepsilon=\ln\frac{l}{l_0}=\ln\frac{A_0}{A}$$ حجم المعدن ثابت أثناء التشكيل ($A_0l_0=Al$).`},
-  {h:"إجهاد الانسياب (Flow stress)",p:r`في الشغل البارد: $$\sigma_f=K\,\varepsilon^{\,n}$$ $K$ معامل المقاومة و$n$ strain-hardening exponent. متوسط الإجهاد خلال التشوه: $\bar Y_f=\dfrac{K\varepsilon^n}{1+n}$. في الشغل الساخن: $\sigma_f=C\,\dot\varepsilon^{\,m}$ ($m$ حساسية معدل الانفعال).<br>الشغل البارد أقل من حرارة إعادة التبلور (حوالي $0.3\text{–}0.5\,T_m$) فيحدث work hardening وزيادة قوة ودقة أبعاد، والساخن فوقها بلا work hardening وبقوى أقل.`}
+  {h:"إجهاد الانسياب (Flow stress)",p:r`في الشغل البارد: $$\sigma_f=K\,\varepsilon^{\,n}$$ $K$ معامل المقاومة و$n$ أس التصلد. متوسط الإجهاد خلال التشوه: $\bar Y_f=\dfrac{K\varepsilon^n}{1+n}$. في الشغل الساخن: $\sigma_f=C\,\dot\varepsilon^{\,m}$ ($m$ حساسية معدل الانفعال).<br>الشغل البارد أقل من حرارة إعادة التبلور (حوالي $0.3\text{–}0.5\,T_m$) فيحدث تصلد وزيادة قوة ودقة أبعاد، والساخن فوقها بلا تصلد وبقوى أقل.`}
  ],
- summary:[r`$\varepsilon=\ln\dfrac{A_0}{A}$`,r`$\sigma_f=K\varepsilon^n$`,"بارد: work hardening ودقة. ساخن: قوى أقل."],
+ summary:[r`$\varepsilon=\ln\dfrac{A_0}{A}$`,r`$\sigma_f=K\varepsilon^n$`,"بارد: تصلد ودقة. ساخن: قوى أقل."],
  examples:[
   {title:"Flow stress",src:"Standard pattern (Flow stress)",problem:r`A metal has $K=500\,\text{MPa}$ and $n=0.2$. Find the flow stress and the average flow stress for a true strain of $0.5$. Also find the true strain for reducing a $20\,\text{mm}$ rod to $15\,\text{mm}$ diameter.`,
    steps:[["① انسياب",r`$\sigma_f=500(0.5)^{0.2}=435\,\text{MPa}$`],["② متوسط",r`$\bar Y_f=\dfrac{435.3}{1.2}=363\,\text{MPa}$`],["③ انفعال",r`$\varepsilon=\ln\left(\dfrac{20}{15}\right)^2=0.575$`]],answer:r`$\sigma_f=435\,\text{MPa},\;\bar Y_f=363\,\text{MPa},\;\varepsilon=0.575$`}
  ],
  practice:[
-  {q:"Distinguish between hot working and cold working.",src:"Concept (frequent)",ans:"حسب الحرارة بالنسبة لإعادة التبلور: بارد تحتها مع work hardening، ساخن فوقها بلا work hardening."},
-  {q:"What does the strain-hardening exponent n represent?",src:"Concept",ans:"ميل منحنى الإجهاد الحقيقي-الانفعال الحقيقي على مقياس لوغاريتمي؛ كلما زاد زاد strain hardening."}
+  {q:"Distinguish between hot working and cold working.",src:"Concept (frequent)",ans:"حسب الحرارة بالنسبة لإعادة التبلور: بارد تحتها مع تصلد، ساخن فوقها بلا تصلد."},
+  {q:"What does the strain-hardening exponent n represent?",src:"Concept",ans:"ميل منحنى الإجهاد الحقيقي-الانفعال الحقيقي على مقياس لوغاريتمي؛ كلما زاد زاد التصلد."}
  ]},
 {id:"m8",title:"Forging",ar:"الطرق (Forging)",lec:"ملف الأسئلة 08",mins:70,
  explain:[
@@ -147,7 +147,7 @@ window.FILL("manuf",[
  ]},
 {id:"m11",title:"Wire, Rod & Tube Drawing",ar:"سحب الأسلاك والقضبان والأنابيب",lec:"ملف الأسئلة 11",mins:50,
  explain:[
-  {h:"النسبة والإجهاد",p:r`نسبة التخفيض $r=\dfrac{A_0-A_f}{A_0}$. إجهاد السحب المثالي: $$\sigma_d=\bar Y_f\ln\frac{A_0}{A_f}$$ ومع الاحتكاك وdie angle $\alpha$: $\sigma_d=\bar Y_f\left(1+\dfrac{\mu}{\tan\alpha}\right)\ln\dfrac{A_0}{A_f}$. قوة السحب $F=\sigma_d\,A_f$.`,tip:"أقصى تخفيض مثالي لمرور واحد: σd = Yf ⇒ r = 1 − 1/e = 63%."},
+  {h:"النسبة والإجهاد",p:r`نسبة التخفيض $r=\dfrac{A_0-A_f}{A_0}$. إجهاد السحب المثالي: $$\sigma_d=\bar Y_f\ln\frac{A_0}{A_f}$$ ومع الاحتكاك وزاوية القالب $\alpha$: $\sigma_d=\bar Y_f\left(1+\dfrac{\mu}{\tan\alpha}\right)\ln\dfrac{A_0}{A_f}$. قوة السحب $F=\sigma_d\,A_f$.`,tip:"أقصى تخفيض مثالي لمرور واحد: σd = Yf ⇒ r = 1 − 1/e = 63%."},
   {h:"الأنابيب",p:r`تُسحب بـ fixed plug أو floating plug أو mandrel أو sinking (بلا داعم داخلي، فيقل السمك قليلاً).`}
  ],
  summary:[r`$r=\dfrac{A_0-A_f}{A_0}$`,r`$\sigma_d=\bar Y_f\ln\dfrac{A_0}{A_f}$`,"أقصى تخفيض مثالي 63%."],
@@ -161,7 +161,7 @@ window.FILL("manuf",[
  ]},
 {id:"m12",title:"Sheet Metal Forming",ar:"تشكيل الصفائح",lec:"ملف الأسئلة 12",mins:70,
  explain:[
-  {h:"القص (Blanking / Punching)",p:r`die clearance حوالي $5\text{–}10\%$ من السمك. قوة القص $$F=\tau\,\pi D\,t\;(\text{للثقب الدائري}),\qquad F=\tau\,L\,t$$ <b>Blanking</b>: القطعة المقطوعة هي المنتج (المقاس يتبع الـ die). <b>Punching</b>: الثقب هو المنتج (المقاس يتبع الـ punch).`},
+  {h:"القص (Blanking / Punching)",p:r`خلوص القالب (clearance) حوالي $5\text{–}10\%$ من السمك. قوة القص $$F=\tau\,\pi D\,t\;(\text{للثقب الدائري}),\qquad F=\tau\,L\,t$$ <b>Blanking</b>: القطعة المقطوعة هي المنتج (المقاس يتبع الـ die). <b>Punching</b>: الثقب هو المنتج (المقاس يتبع الـ punch).`},
   {h:"الثني",p:r`سماح الثني (Bend allowance) $BA=\alpha\,(R+K\,t)$ ($\alpha$ بالراديان ، $K\approx0.33\text{–}0.5$). <b>Springback</b> رجوع مرن بعد الثني، يُعالج بالثني الزائد. أصغر نصف انحناء يتناسب مع السمك.`},
   {h:"السحب العميق (Deep drawing)",p:r`قطر القرص لكأس: $D=\sqrt{d^2+4dh}$ ، نسبة السحب $DR=\dfrac{D}{d}\le2$ لمرور واحد (وإلا redraw). العيوب: wrinkling و tearing. يُستعمل blank holder لمنع التجعد.`}
  ],

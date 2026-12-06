@@ -1,12 +1,12 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E6B66">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="دفتر الدراسة">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" href="icons/icon-192.png">
-<style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}</style>
-</head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* تحسين وضوح المعادلات والرسومات */
+.bl{line-height:2.05;letter-spacing:.005em}
+.slide .s-title,.slide .st-title{line-height:1.55}
+.circuit-box{margin:14px auto 20px;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow-x:auto}
+.circuit-svg{display:block;width:100%;min-width:520px;max-height:260px;color:var(--ink)}
+.circuit-svg text{font-size:17px}
+@media(max-width:560px){.circuit-box{padding:8px 4px}.circuit-svg{min-width:490px}}
+</style></head><body>
 <title>دفتر الدراسة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
   --bg:#0F1618; --surface:#172124; --ink:#E7EEEC; --muted:#93A4A3; --line:#2A3A3C;
   --accent:#4FC1B6; --accent-ink:#072220; --warm:#EE8A71; --hl:#5A4A12; --soft:#1C2C2E; --ok:#6FD39B; --warn:#F0B658; color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;margin:0;
   padding-block:0 84px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
@@ -393,7 +393,7 @@ body.reader .wrap{max-width:none;padding-inline:0}
 body.reader #view{padding:0}
 body.reader #view>:not(.stage):not(.fab){max-width:860px;margin-inline:auto;padding-inline:16px}
 body.reader #view>.row:first-child{display:none}
-body.reader .stage:not(.fs){background:#1f2227;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 66px) 0 0;gap:0;align-items:center;min-height:100vh;min-height:100dvh}
+body.reader .stage:not(.fs){background:#1f2227;border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 66px) 0 0;gap:0;align-items:center;min-height:100vh}
 body.reader .stage:not(.fs) .sl-wrap{width:100%;max-width:none}
 body.reader .stage:not(.fs) .slide{border-radius:0;border-bottom:0}
 body.reader .stage:not(.fs) .slide::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#b7c2da;pointer-events:none}
@@ -437,14 +437,10 @@ body.reader .atool #azr{display:none}
 .slide .wspace{height:clamp(300px,34vw,560px);margin:18px 0 6px;border-radius:10px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,rgba(120,134,160,.22) 47px,rgba(120,134,160,.22) 48px);pointer-events:none}
 .stage.paper-dark .slide .wspace{background:repeating-linear-gradient(to bottom,transparent 0,transparent 47px,rgba(200,210,230,.14) 47px,rgba(200,210,230,.14) 48px)}
 .stage.exporting .slide .wspace{background:none}
-.inklive{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:58}
+canvas.ann-live{pointer-events:none}
+.stage:not(.paper-dark) .slide{background:#fff}.stage.pinching .slide{box-shadow:none!important;filter:none!important}
 .figbox{margin:14px auto;max-width:560px}
 .figbox .fg{width:100%;height:auto;display:block}
-html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
-input,select,textarea{font-size:16px}
-html,body{overflow-anchor:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.stage.pinching{-webkit-user-select:none;user-select:none}
-.sl-wrap.pzl{overflow:visible!important}
 </style>
 
 <div class="wrap" dir="rtl" lang="ar">
@@ -479,8 +475,9 @@ html,body{overflow-anchor:none;-webkit-text-size-adjust:100%;text-size-adjust:10
 <script src="data/qbank.js"></script>
 <script src="data/figs-mom.js"></script>
 <script src="data/figs-ci.js"></script>
+<script src="shared-state.js"></script>
+<script src="sync.js"></script>
 <script src="extras.js"></script>
 <script src="app.js"></script>
 
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body></html>

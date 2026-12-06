@@ -34,7 +34,7 @@ window.FILL("mom",[
  ]},
 {id:"w3",title:"Torsion",ar:"الالتواء",lec:"ملف الأسئلة 03",mins:70,
  explain:[
-  {h:"الأعمدة الدائرية",p:r`$$\tau=\frac{T\,r}{J},\quad\tau_{max}=\frac{16T}{\pi d^3}\ (\text{solid}),\quad J=\frac{\pi d^4}{32}$$ angle of twist $$\theta=\frac{TL}{GJ}$$ والقدرة $P=T\omega$ حيث $\omega=\dfrac{2\pi N}{60}$.`,tip:"للعمود الأجوف: J = π(d₀⁴ − dᵢ⁴)/32."}
+  {h:"الأعمدة الدائرية",p:r`$$\tau=\frac{T\,r}{J},\quad\tau_{max}=\frac{16T}{\pi d^3}\ (\text{solid}),\quad J=\frac{\pi d^4}{32}$$ زاوية الالتواء $$\theta=\frac{TL}{GJ}$$ والقدرة $P=T\omega$ حيث $\omega=\dfrac{2\pi N}{60}$.`,tip:"للعمود الأجوف: J = π(d₀⁴ − dᵢ⁴)/32."}
  ],
  summary:[r`$\tau=\dfrac{Tr}{J}$ ، $J=\dfrac{\pi d^4}{32}$`,r`$\theta=\dfrac{TL}{GJ}$`,r`$P=T\omega$`],
  examples:[
@@ -60,7 +60,7 @@ window.FILL("mom",[
  ]},
 {id:"w5",title:"Failure Theories & Cyclic Stresses",ar:"نظريات الفشل والإجهادات الدورية",lec:"ملف الأسئلة 05",mins:70,
  explain:[
-  {h:"نظريات الفشل (ductile materials)",p:r`مع $\sigma_1\ge\sigma_2\ge\sigma_3$ ومعامل أمان $n$:<br>• <b>Max shear (Tresca)</b>: $\tau_{max}=\dfrac{\sigma_1-\sigma_3}{2}\le\dfrac{\sigma_y}{2n}$<br>• <b>von Mises</b>: $\sigma'=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\dfrac{\sigma_y}{n}$ (إجهاد مستوي)<br>لـ brittle materials: <b>Max normal</b>: $\sigma_1\le\dfrac{\sigma_u}{n}$.`},
+  {h:"نظريات الفشل (مواد مطيلة)",p:r`مع $\sigma_1\ge\sigma_2\ge\sigma_3$ ومعامل أمان $n$:<br>• <b>Max shear (Tresca)</b>: $\tau_{max}=\dfrac{\sigma_1-\sigma_3}{2}\le\dfrac{\sigma_y}{2n}$<br>• <b>von Mises</b>: $\sigma'=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\dfrac{\sigma_y}{n}$ (إجهاد مستوي)<br>للمواد الهشة: <b>Max normal</b>: $\sigma_1\le\dfrac{\sigma_u}{n}$.`},
   {h:"الإجهادات الدورية",p:r`$\sigma_m=\dfrac{\sigma_{max}+\sigma_{min}}{2}$ ، $\sigma_a=\dfrac{\sigma_{max}-\sigma_{min}}{2}$. معيار Goodman: $$\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_u}=\frac1n$$ حيث $S_e$ حد التحمل و$S_u$ مقاومة الشد القصوى.`,tip:"في المستوي: لا تنس σ₃ = 0 عند حساب Tresca."}
  ],
  summary:[r`Tresca: $\tau_{max}\le\dfrac{\sigma_y}{2n}$`,r`von Mises: $\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\dfrac{\sigma_y}{n}$`,r`Goodman: $\dfrac{\sigma_a}{S_e}+\dfrac{\sigma_m}{S_u}=\dfrac1n$`],
@@ -71,7 +71,7 @@ window.FILL("mom",[
    steps:[["① m,a",r`$\sigma_m=75\,\text{MPa}$ ، $\sigma_a=125\,\text{MPa}$`],["② Goodman",r`$\dfrac{125}{200}+\dfrac{75}{500}=0.775=\dfrac1n$`],["③ n",r`$n=1.29$`]],answer:r`$n=1.29$`}
  ],
  practice:[
-  {q:"When is the max normal stress theory appropriate rather than Tresca or von Mises?",src:"Concept",ans:"للـ brittle materials مثل cast iron."},
+  {q:"When is the max normal stress theory appropriate rather than Tresca or von Mises?",src:"Concept",ans:"للمواد الهشة (brittle) مثل الحديد الزهر."},
   {q:"Solve the failure-theory problems in the question file (05).",src:"Midterm style",ans:"راجع ملف الأسئلة 05."}
  ]},
 {id:"w6",title:"Transmission Shaft Design",ar:"تصميم أعمدة النقل",lec:"ملف الأسئلة 06",mins:100,
