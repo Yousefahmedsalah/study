@@ -520,20 +520,21 @@ function annot(stage,key){
   function nearest(){ var mid=window.innerHeight/2, k=0; wraps.forEach(function(w,i){ if(w.getBoundingClientRect().top<mid) k=i; }); return k; }
   function cntText(){ return (curI+1)+" / "+wraps.length; }
   function updBars(){ var t=cntText(); if(fsbar) fsbar.querySelector(".fsc").textContent=t; if(pgbar) pgbar.querySelector(".fsc").textContent=t; }
-  function showIdx(i){ curI=Math.max(0,Math.min(wraps.length-1,i)); wraps.forEach(function(w,k){ w.classList.toggle("cur",k===curI); }); updBars(); var sl=slides[curI]; if(sl) sl.scrollTop=0; if(!fsOn&&paged) stage.scrollIntoView({block:"start"}); }
+  function showIdx(i){ curI=Math.max(0,Math.min(wraps.length-1,i)); wraps.forEach(function(w,k){ w.classList.toggle("cur",k===curI); }); updBars(); var sl=slides[curI]; if(sl) sl.scrollTop=0; if(wraps[curI]){ wraps[curI].scrollTop=0; wraps[curI].scrollLeft=0; } if(!fsOn&&paged) stage.scrollIntoView({block:"start"}); }
   function go(i){ i=Math.max(0,Math.min(wraps.length-1,i)); if(paged){ showIdx(i); } else { curI=i; updBars(); wraps[i].scrollIntoView({block:"start"}); } }
   function applyView(){
     stage.classList.toggle("paged",paged);
     var vb=$q("#avw"); if(vb){ vb.innerHTML=svg(paged?"page":"scroll")+"<span>"+(paged?"العرض: صفحة واحدة":"العرض: تمرير لأسفل")+"</span>"; vb.setAttribute("aria-label","طريقة العرض"); }
-    if(paged){ if(!pgbar){ pgbar=document.createElement("div"); pgbar.className="pgbar"; pgbar.setAttribute("dir","rtl"); pgbar.innerHTML='<button class="fsp">→ السابق</button><span class="fsc"></span><button class="fsn">التالي ←</button>'; stage.parentNode.insertBefore(pgbar,stage.nextSibling); pgbar.querySelector(".fsp").onclick=function(){ go(curI-1); }; pgbar.querySelector(".fsn").onclick=function(){ go(curI+1); }; } pgbar.hidden=fsOn; showIdx(curI); }
-    else { wraps.forEach(function(w){ w.classList.remove("cur"); }); if(pgbar) pgbar.hidden=true; updBars(); }
+    if(paged){ if(!pgbar){ pgbar=document.createElement("div"); pgbar.className="pgbar"; pgbar.setAttribute("dir","rtl"); pgbar.innerHTML='<button class="fsp">→ السابق</button><span class="fsc"></span><button class="fsn">التالي ←</button>'; stage.parentNode.insertBefore(pgbar,stage.nextSibling); pgbar.querySelector(".fsp").onclick=function(){ go(curI-1); }; pgbar.querySelector(".fsn").onclick=function(){ go(curI+1); }; } pgbar.hidden=fsOn; if(fsOn) mkFsbar(); showIdx(curI); }
+    else { wraps.forEach(function(w){ w.classList.remove("cur"); }); if(pgbar) pgbar.hidden=true; if(fsbar){ fsbar.remove(); fsbar=null; } updBars(); }
   }
+  function mkFsbar(){ if(fsbar) return; fsbar=document.createElement("div"); fsbar.className="fsbar"; fsbar.setAttribute("dir","rtl");
+    fsbar.innerHTML='<button class="fsp">→ السابق</button><span class="fsc"></span><button class="fsn">التالي ←</button>'; document.body.appendChild(fsbar);
+    fsbar.querySelector(".fsp").onclick=function(){ go(curI-1); }; fsbar.querySelector(".fsn").onclick=function(){ go(curI+1); }; updBars(); }
   function enterFs(){
     if(fsOn) return; var k=paged?curI:nearest();
     fsOn=true; stage.classList.add("fs"); bar.classList.add("fs"); document.body.classList.add("fs-open"); if(pgbar) pgbar.hidden=true;
-    if(paged){ fsbar=document.createElement("div"); fsbar.className="fsbar"; fsbar.setAttribute("dir","rtl");
-      fsbar.innerHTML='<button class="fsp">→ السابق</button><span class="fsc"></span><button class="fsn">التالي ←</button>'; document.body.appendChild(fsbar);
-      fsbar.querySelector(".fsp").onclick=function(){ go(curI-1); }; fsbar.querySelector(".fsn").onclick=function(){ go(curI+1); }; }
+    if(paged) mkFsbar();
     curI=k; if(paged) showIdx(k); else { updBars(); setTimeout(function(){ wraps[k].scrollIntoView({block:"start"}); },30); }
     try{ var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
     $q("#afs").innerHTML=svg("fsx"); $q("#afs").title="خروج من ملء الشاشة";
