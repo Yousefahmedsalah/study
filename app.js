@@ -561,7 +561,11 @@ function annot(stage,key){
   function fixH(){ stage.classList.toggle("zout",Z<0.999); var on=Math.abs(Z-1)>0.001&&!(fsOn&&paged); var hs=(liveZ&&pz&&pz.nh&&on)?pz.nh:wraps.map(function(w){ var s=w.querySelector(".slide"); return (on&&s)?s.offsetHeight:0; });
     wraps.forEach(function(w,k){ if(on){ if(hs[k]) w.style.height=Math.round(hs[k]*Z)+"px"; } else w.style.height=""; }); stage.classList.toggle("zoomed",Z>1); }
   var zl=document.createElement("div"); zl.className="zlbl"; zl.hidden=true; document.body.appendChild(zl); var zlT=0;
-  function zLabel(){ zbtn.hidden=(Math.abs(Z-1)<0.001); zbtn.textContent=Math.round(Z*100)+"%"; zl.textContent=Math.round(Z*100)+"%"; zl.hidden=false; clearTimeout(zlT); zlT=setTimeout(function(){ zl.hidden=true; },900); }
+  /* على الآيفون (بلا قلم): التمرير الأصلي للمتصفح أنعم بكثير من التمرير البرمجي */
+  var PHONE=false; try{ PHONE=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600; }catch(_e){}
+  function updNative(){ try{ document.body.classList.toggle("nscroll",PHONE&&!st.finger&&st.tool!=="tx"&&st.tool!=="ls"&&!paged&&!fsOn&&Math.abs(Z-1)<0.002); }catch(_e){} }
+  setInterval(function(){ updNative(); },400);
+  function zLabel(){ updNative(); zbtn.hidden=(Math.abs(Z-1)<0.001); zbtn.textContent=Math.round(Z*100)+"%"; zl.textContent=Math.round(Z*100)+"%"; zl.hidden=false; clearTimeout(zlT); zlT=setTimeout(function(){ zl.hidden=true; },900); }
   var szRaf=0; function schedSizers(){ if(szRaf) return; szRaf=requestAnimationFrame(function(){ szRaf=0; sizers.forEach(function(f){ f(); }); }); }
   function zoomTo(zn,fx,fy){
     zn=Math.max(0.4,Math.min(3,zn)); if(Math.abs(zn-Z)<0.001) return;
@@ -810,6 +814,7 @@ function annot(stage,key){
       if(pinching) return;
       if(e.pointerType==="pen"){ sc0=null; clearTimeout(lpT); }
       if(e.pointerType==="touch"&&(penBusy()||palmLike(e))){ sc0=null; stopGlide(); e.preventDefault(); return; }
+      if(e.pointerType==="touch"&&document.body.classList.contains("nscroll")) return;
       if(e.pointerType==="touch"&&(st.tool==="ls"||(!st.finger&&st.tool!=="tx"))){ startScroll(e); return; }
       var p=pos(e);
       if(st.tool==="tx"){ e.preventDefault(); var inp=document.createElement("input"); inp.className="atx"; var lk=s.clientWidth/1000; inp.style.left=(p[0]*lk)+"px"; inp.style.top=(p[1]*lk)+"px"; inp.style.color=st.color; inp.style.fontFamily=pref.ff||"'IBM Plex Sans Arabic',Cairo"; inp.style.fontSize=(22*lk)+"px"; s.appendChild(inp); var armed=false; setTimeout(function(){inp.focus(); armed=true;},120);
