@@ -529,7 +529,7 @@ function annot(stage,key){
   function fixH(){ stage.classList.toggle("zout",Z<0.999); var on=Math.abs(Z-1)>0.001&&!(fsOn&&paged); var hs=(liveZ&&pz&&pz.nh&&on)?pz.nh:wraps.map(function(w){ var s=w.querySelector(".slide"); return (on&&s)?s.offsetHeight:0; });
     wraps.forEach(function(w,k){ if(on){ if(hs[k]) w.style.height=Math.round(hs[k]*Z)+"px"; } else w.style.height=""; }); stage.classList.toggle("zoomed",Z>1); }
   var zl=document.createElement("div"); zl.className="zlbl"; zl.hidden=true; document.body.appendChild(zl); var zlT=0;
-  function zLabel(){ zbtn.hidden=(Math.abs(Z-1)<0.001); zbtn.textContent=Math.round(Z*100)+"%"; zl.textContent=Math.round(Z*100)+"%"; zl.hidden=false; clearTimeout(zlT); zlT=setTimeout(function(){ zl.hidden=true; },900); }
+  function zLabel(){ zbtn.hidden=(Math.abs(Z-1)<0.001); zbtn.textContent=Math.round(Z*100)+"%"; zl.textContent=Math.round(Z*100)+"%  ·  v61"; zl.hidden=false; clearTimeout(zlT); zlT=setTimeout(function(){ zl.hidden=true; },900); }
   var szRaf=0; function schedSizers(){ if(szRaf) return; szRaf=requestAnimationFrame(function(){ szRaf=0; sizers.forEach(function(f){ f(); }); }); }
   function zoomTo(zn,fx,fy){
     zn=Math.max(0.4,Math.min(3,zn)); if(Math.abs(zn-Z)<0.001) return;
