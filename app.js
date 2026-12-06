@@ -1004,3 +1004,8 @@ route();
 
 /* آخر لمسة للمستخدم: لا نصحّح التمرير أثناء تمريره */
 (function(){ var lt=function(){ window.__lt=Date.now(); }; ["touchstart","touchmove","touchend","wheel","pointerdown"].forEach(function(t){ document.addEventListener(t,lt,{passive:true,capture:true}); }); })();
+
+/* أولوية المعادلات حسب مكانك: عند توقف التمرير نعيد ترتيب التحميل ليبدأ من الشرائح القريبة منك */
+(function(){ var t=0; function near(){ var vh=window.innerHeight, ss=document.querySelectorAll(".stage .slide:not([data-ty])"); for(var i=0;i<ss.length;i++){ var r=ss[i].getBoundingClientRect(); if(r.width&&r.bottom>-vh&&r.top<vh*2) return true; } return false; }
+  function sched(){ clearTimeout(t); t=setTimeout(function(){ if(document.hidden||!window.typeset) return; if(near()){ try{ window.typeset(); }catch(e){} } },220); }
+  window.addEventListener("scroll",sched,{passive:true}); document.addEventListener("scroll",sched,{passive:true,capture:true}); })();
