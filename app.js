@@ -545,13 +545,14 @@ function annot(stage,key){
   }
   zbtn.onclick=function(){ var br=stage.getBoundingClientRect(); zoomTo(1,br.left+br.width/2,window.innerHeight/2); };
   function pd(t){ return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY); }
+  function pair(e){ if(!pz||!pz.ids) return null; var o=[]; for(var i=0;i<e.touches.length;i++){ var q=e.touches[i]; if(q.identifier===pz.ids[0]) o[0]=q; else if(q.identifier===pz.ids[1]) o[1]=q; } return (o[0]&&o[1])?o:null; }
   /* زوم حيّ: كل إطار يغيّر التخطيط الحقيقي (نفس نتيجة الإفلات)، فلا يظهر أي فرق أو حواف سوداء بين أثناء الحركة وبعدها */
   var liveZ=false, zRaf=0;
-  function zs(e){ if(e.touches.length>=2&&!penBusy()){ pinching=true; liveZ=true; stopGlide(); var t=e.touches, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz={d0:pd(t),z0:Z,lfx:fx,lfy:fy,fx:fx,fy:fy,zn:Z,tgt:null,nh:wraps.map(function(w){ var s=w.querySelector(".slide"); return s?s.offsetHeight:0; }),sl:null}; stage.classList.add("pinching"); } }
-  function zApply(){ zRaf=0; if(!pz) return; var p=pz, zn=p.zn, fx=p.fx, fy=p.fy; if(Math.abs(zn-Z)>0.0005){ zoomTo(zn,p.lfx,p.lfy); } var dx=fx-p.lfx, dy=fy-p.lfy; if(dx||dy) sc2(-dx,-dy); p.lfx=fx; p.lfy=fy; }
-  function zm(e){ if(pz&&e.touches.length>=2){ e.preventDefault(); var t=e.touches, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz.zn=Math.max(0.4,Math.min(3,pz.z0*pd(t)/pz.d0)); pz.fx=fx; pz.fy=fy; if(!zRaf) zRaf=requestAnimationFrame(zApply); } }
-  function commitZoom(){ if(!pz) return; if(zRaf){ cancelAnimationFrame(zRaf); zRaf=0; } zApply(); var p=pz; if(p.sl!=null) wraps.forEach(function(w){ w.scrollLeft=p.sl; }); pz=null; liveZ=false; stage.classList.remove("pinching"); if(Math.abs(Z-1)<0.04&&Math.abs(Z-1)>0.0005){ zoomTo(1,p.lfx,p.lfy); } fixH(); sizersBlank.forEach(function(f){ f(); }); schedSizers(); }
-  function ze(e){ if(e.touches.length<2) commitZoom(); if(e.touches.length===0) setTimeout(function(){ pinching=false; },60); }
+  function zs(e){ if(!pz&&e.touches.length>=2&&!penBusy()){ pinching=true; liveZ=true; stopGlide(); var t=e.touches, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz={ids:[t[0].identifier,t[1].identifier],zs:Z,d0:Math.max(pd(t),30),z0:Z,lfx:fx,lfy:fy,fx:fx,fy:fy,zn:Z,tgt:null,nh:wraps.map(function(w){ var s=w.querySelector(".slide"); return s?s.offsetHeight:0; }),sl:null}; stage.classList.add("pinching"); } }
+  function zApply(){ zRaf=0; if(!pz) return; var p=pz, fx=p.fx, fy=p.fy; p.zs+=(p.zn-p.zs)*(p.fin?1:0.55); var zn=p.zs; if(Math.abs(zn-Z)>0.0005){ zoomTo(zn,p.lfx,p.lfy); } if(!p.fin&&Math.abs(p.zn-p.zs)>0.002&&!zRaf) zRaf=requestAnimationFrame(zApply); var dx=fx-p.lfx, dy=fy-p.lfy; if(dx||dy) sc2(-dx,-dy); p.lfx=fx; p.lfy=fy; }
+  function zm(e){ if(pz&&e.touches.length>=2){ e.preventDefault(); var t=pair(e); if(!t) return; var fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz.zn=Math.max(0.4,Math.min(3,pz.z0*pd(t)/pz.d0)); pz.fx=fx; pz.fy=fy; if(!zRaf) zRaf=requestAnimationFrame(zApply); } }
+  function commitZoom(){ if(!pz) return; if(zRaf){ cancelAnimationFrame(zRaf); zRaf=0; } pz.fin=true; zApply(); var p=pz; if(p.sl!=null) wraps.forEach(function(w){ w.scrollLeft=p.sl; }); pz=null; liveZ=false; stage.classList.remove("pinching"); if(Math.abs(Z-1)<0.04&&Math.abs(Z-1)>0.0005){ zoomTo(1,p.lfx,p.lfy); } fixH(); sizersBlank.forEach(function(f){ f(); }); schedSizers(); }
+  function ze(e){ if(pz&&!pair(e)) commitZoom(); if(e.touches.length===0) setTimeout(function(){ pinching=false; },60); }
   stage.addEventListener("touchstart",zs,{passive:true}); stage.addEventListener("touchmove",zm,{passive:false}); stage.addEventListener("touchend",ze); stage.addEventListener("touchcancel",ze);
   function zw(e){ if(e.ctrlKey){ e.preventDefault(); zoomTo(Z*(e.deltaY<0?1.1:1/1.1),e.clientX,e.clientY); } }
   stage.addEventListener("wheel",zw,{passive:false});

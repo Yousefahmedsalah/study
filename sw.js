@@ -1,5 +1,5 @@
 /* Service worker: يعمل بدون إنترنت بعد أول فتح. الصفحات والبرمجة: الشبكة أولاً ثم النسخة المخزنة. الملفات الكبيرة والمكتبات: المخزنة أولاً. */
-var V="studybook-v7";
+var V="studybook-v8";
 var CORE=["./","index.html","app.js","extras.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","data/thermal.js","data/diffeq.js","data/others.js","data/fill-de.js","data/fill-th.js","data/fill-ci.js","data/fill-mom.js","data/fill-mf.js","data/pdfs.js","data/qbank.js","data/figs-mom.js","data/figs-ci.js"];
 self.addEventListener("install",function(e){ self.skipWaiting(); e.waitUntil(caches.open(V).then(function(c){ return Promise.all(CORE.map(function(u){ return c.add(u).catch(function(){}); })); })); });
 self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k!==V; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
