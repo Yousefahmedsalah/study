@@ -467,13 +467,13 @@ document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.
 
 /* ---------- كتابة ورسم على السلايدات ---------- */
 var IC={
- pen:'<path d="M14.6 3.6l5.8 5.8-9.7 9.7-4.6 1.4 1.4-4.6z"/><path d="M12.4 5.8l5.8 5.8"/><path d="M6.1 15.9l2 2"/><path d="M3.5 20.5l2.6-2.6" stroke-width="1.4"/>',
- hl:'<path d="M15.2 3.8l5 5-8.6 8.6H7.5l-1-1v-4.1z"/><path d="M6.5 16.4L4 19l2.5.5L9 17"/><path d="M3 21.4h9" stroke-width="1.6"/>',
- er:'<path d="M19.6 8.2l-4.8-4.8a1.8 1.8 0 00-2.5 0L4.2 11.5a1.8 1.8 0 000 2.5l4.1 4.1h6.2l5.1-5.1a1.8 1.8 0 000-2.5z"/><path d="M7.3 8.4l7.9 7.9"/><path d="M8.3 18.1H20" stroke-width="1.5"/>',
+ pen:'<path d="M14.6 3.4l6 6-9.3 9.3-6.4 1.4 1.4-6.4z"/><path d="M12.6 5.4l6 6"/><path d="M7.4 11.5l5 5"/><path d="M3.6 20.4l3-3"/>',
+ hl:'<path d="M14.8 3.8l5.4 5.4-6.6 6.6-5.4-5.4z"/><path d="M8.2 10.4l-3.4 5.8 2.2 2.2 5.8-3.4"/><path d="M3 21h8.5"/>',
+ er:'<path d="M9.6 19.6l-5-5a2 2 0 010-2.8l8.2-8.2a2 2 0 012.8 0l4.4 4.4a2 2 0 010 2.8l-7.3 8.8z"/><path d="M7.5 9.1l7.4 7.4"/>',
  tx:'<path d="M2.5 6.5v-2h10v2"/><path d="M7.5 4.5v12"/><path d="M5.5 16.5h4"/><path d="M13.5 10.5v-1.5h8v1.5"/><path d="M17.5 9v8"/><path d="M16 17h3"/>',
  un:'<path d="M8.5 5L4 9.5 8.5 14"/><path d="M4.5 9.5h9a5.5 5.5 0 010 11H10"/>',
  re:'<path d="M15.5 5L20 9.5 15.5 14"/><path d="M19.5 9.5h-9a5.5 5.5 0 000 11H14"/>',
- hand:'<path d="M8 13V6a1.5 1.5 0 013 0v5"/><path d="M11 11V4.5a1.5 1.5 0 013 0V11"/><path d="M14 11V6a1.5 1.5 0 013 0v7.5"/><path d="M8 13l-1.7-2.3a1.5 1.5 0 00-2.4 1.8L7 18.5A5 5 0 0011 21h2.5a5.5 5.5 0 005.5-5.5V12"/>',
+ hand:'<path d="M9.2 4.6a1.4 1.4 0 012.8 0v6.2l5-1.2a1.5 1.5 0 01.7 2.9l-3 5.6a3.5 3.5 0 01-3 1.8H9.4a3.5 3.5 0 01-2.8-1.4L3.7 14a1.4 1.4 0 012.2-1.7L9.2 15z"/>',
  scroll:'<rect x="5" y="3" width="14" height="8" rx="1.8"/><rect x="5" y="13" width="14" height="8" rx="1.8"/>',
  page:'<rect x="6" y="4" width="12" height="16" rx="1.8"/><path d="M2.5 12l1.8-1.8M2.5 12l1.8 1.8M21.5 12l-1.8-1.8M21.5 12l-1.8 1.8"/>',
  fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -481,6 +481,7 @@ var IC={
  chev:'<path d="M6 15l6-6 6 6"/>',
  chevu:'<path d="M6 15l6-6 6 6"/>',
  chevd:'<path d="M6 9l6 6 6-6"/>',
+ more2:'<circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="8" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="12" cy="16" r=".6"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
  share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',
  ls:'<path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5c-1 0-1.9-.1-2.8-.3" stroke-dasharray="3.2 2.6"/><path d="M5 11.4C4.4 10.7 4 9.9 4 9c0-2.8 3.6-5 8-5" stroke-dasharray="3.2 2.6"/><path d="M9.2 13.7c-.3 1.9-1.2 3.2-2.9 4.1 2.6.5 5.2.1 5.2-2.2 0-1-.9-1.7-2.3-1.9z"/>',
@@ -495,7 +496,7 @@ function svg(n){ return '<svg viewBox="0 0 24 24" width="22" height="22" fill="n
 function ib(attrs,label,icon){ return '<button '+attrs+' title="'+label+'" aria-label="'+label+'">'+(icon?svg(icon):"")+'</button>'; }
 var AN={off:null};
 var FONTS=[["","IBM Plex (افتراضي)"],["'Cairo',sans-serif","Cairo"],["'Tajawal',sans-serif","Tajawal"],["'Amiri',serif","Amiri"],["'Noto Naskh Arabic',serif","Naskh"]];
-var ACOL=["#111111","#1565c0","#c62828","#2e7d32","#7b3fe4"];
+var ACOL=["#000000","#0a62ff","#ea2d23","#ffffff","#7b3fe4"];
 function annot(stage,key){
   if(AN.off){ AN.off(); AN.off=null; }
   var data=(S.ink[key]=S.ink[key]||{}); if(!data.items) data.items=[];
@@ -504,7 +505,7 @@ function annot(stage,key){
   function widthFor(t){ var l=pref.lv[t]||3; return t==="hl"?4+3*l:0.6+0.9*l; }
   function eraseR(){ return 8+3*(pref.lv.er||4); }
   var bar=document.createElement("div"); bar.className="atool";
-  bar.innerHTML='<div class="g tp"><div class="tr">'+ib('data-k="pen"','قلم (اضغط مرة ثانية للسماكة)','pen')+ib('data-k="hl"','ماركر (اضغط مرة ثانية للسماكة)','hl')+ib('data-k="er"','ممحاة','er')+ib('data-k="ls"','تحديد حر','ls')+ib('data-k="tx"','نص','tx')+'<button id="acol" class="acol" aria-label="اللون" title="اللون"><span></span></button></div><div class="g sws cr">'+ACOL.map(function(c){return '<button class="sw" data-c="'+c+'" aria-label="لون" title="لون"><span style="background:'+c+'"></span></button>';}).join("")+'</div></div><i class="sep"></i><div class="g ur">'+ib('id="aun"','تراجع','un')+ib('id="are"','إعادة','re')+'</div><i class="sep"></i><div class="g"><button id="azr" class="tx" title="إعادة الحجم 100%" aria-label="إعادة الحجم" hidden>100%</button>'+ib('id="afs"','ملء الشاشة','fs')+ib('id="amore"','المزيد','more')+'</div>';
+  bar.innerHTML='<div class="g tp"><div class="tr">'+ib('data-k="pen"','قلم (اضغط مرة ثانية للسماكة)','pen')+ib('data-k="hl"','ماركر (اضغط مرة ثانية للسماكة)','hl')+ib('data-k="er"','ممحاة','er')+ib('data-k="tx"','نص','tx')+ib('data-k="ls"','تحديد حر','ls')+'<i class="vs"></i>'+ib('id="afh"','الكتابة بالإصبع','hand')+'</div><div class="g sws cr">'+ACOL.map(function(c){return '<button class="sw" data-c="'+c+'" aria-label="لون" title="لون"><span style="background:'+c+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l4 4-9 9-5 1 1-5z"/></svg></span></button>';}).join("")+'<button id="acol" class="acol plus" aria-label="لون آخر" title="لون آخر"><b>+</b></button><i class="vs"></i>'+[2,5,9].map(function(l,i){return '<button class="sz" data-lv="'+l+'" aria-label="السماكة" title="السماكة"><span class="d d'+i+'"></span></button>';}).join("")+'</div></div><i class="sep"></i><div class="g ur">'+ib('id="aun"','تراجع','un')+ib('id="are"','إعادة','re')+ib('id="ash2"','مشاركة','share')+ib('id="amore"','المزيد','more2')+'</div><div class="g lg"><button id="azr" class="tx" title="إعادة الحجم 100%" aria-label="إعادة الحجم" hidden>100%</button>'+ib('id="afs"','ملء الشاشة','fs')+'</div>';
   var menu=document.createElement("div"); menu.className="amenu"; menu.hidden=true; menu.setAttribute("dir","rtl");
   menu.innerHTML='<div class="mrow"><select id="aff" aria-label="الخط">'+FONTS.map(function(f,i){return '<option value="'+i+'">'+f[1]+'</option>';}).join("")+'</select><button id="afm" aria-label="تصغير الخط" title="تصغير الخط">A−</button><button id="afp" aria-label="تكبير الخط" title="تكبير الخط">A+</button></div><div class="msep"></div><button id="avw"></button><button id="afi">'+svg("hand")+'<span>الرسم بالإصبع</span></button><button id="ahd"></button><div class="msep"></div><button id="aol">'+svg("list")+'<span>فهرس الشرائح</span></button><button id="apa"></button><div class="msep"></div><button id="ash">'+svg("share")+'<span>مشاركة PDF (لـ Notability)</span></button><button id="atb">'+svg("chev")+'<span>إخفاء شريط الأدوات</span></button>';
   document.body.appendChild(menu);
@@ -660,6 +661,9 @@ function annot(stage,key){
     .then(function(){ exporting=false; shBtn.disabled=false; });
   }
   $q("#ash").onclick=function(){ hideMenu(); exportPdf(); };
+  $q("#ash2").onclick=function(){ $q("#ash").click(); };
+  $q("#afh").onclick=function(){ $q("#afi").click(); };
+  bar.querySelectorAll(".sz").forEach(function(b){ b.onclick=function(){ var t=st.tool; if(!pref.lv[t]) return; pref.lv[t]=+b.dataset.lv; save(); sync(); }; });
   /* ---- إخفاء/إظهار شريط الأدوات ---- */
   var showBtn=document.createElement("button"); showBtn.className="apen"; showBtn.hidden=true; showBtn.title="إظهار شريط الأدوات"; showBtn.setAttribute("aria-label","إظهار شريط الأدوات"); showBtn.innerHTML=svg("pen"); document.body.appendChild(showBtn);
   function applyTb(){ var off=!!pref.tb; bar.hidden=off; showBtn.hidden=!off; document.body.classList.toggle("tb-off",off); if(off&&typeof hidePop==="function") hidePop(); }
@@ -677,7 +681,7 @@ function annot(stage,key){
   function onDocDown(e){ if(!pop.hidden&&!pop.contains(e.target)&&!(e.target.closest&&e.target.closest("[data-k]"))) hidePop(); }
   document.addEventListener("pointerdown",onDocDown,true);
   /* ---- الأدوات والألوان ---- */
-  function sync(){ if(st.tool!=="ls"){ if(typeof clearSel==="function"&&selection) clearSel(); if(typeof selbar!=="undefined") selbar.hidden=true; } if(st.tool==="ls"&&typeof showSel==="function") showSel(); bar.style.setProperty("--pc",st.color); var ac=$q("#acol span"); if(ac) ac.style.background=st.color; document.querySelectorAll(".apop.pal [data-c]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.c===st.color); }); bar.querySelectorAll("[data-k]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.k===st.tool); }); bar.querySelectorAll("[data-c]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.c===st.color); }); $q("#afi").setAttribute("aria-pressed",st.finger); slides.forEach(function(s){ var c=s.querySelector("canvas.ann"); if(c) c.classList.toggle("finger",st.finger||st.tool==="tx"); }); }
+  function sync(){ if(st.tool!=="ls"){ if(typeof clearSel==="function"&&selection) clearSel(); if(typeof selbar!=="undefined") selbar.hidden=true; } if(st.tool==="ls"&&typeof showSel==="function") showSel(); bar.style.setProperty("--pc",st.color); var ac=$q("#acol span"); if(ac) ac.style.background=st.color; document.querySelectorAll(".apop.pal [data-c]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.c===st.color); }); bar.querySelectorAll("[data-k]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.k===st.tool); }); bar.querySelectorAll("[data-c]").forEach(function(b){ b.setAttribute("aria-pressed",b.dataset.c===st.color); }); (function(){ var l=pref.lv[st.tool]||0, best=null, bd=99; bar.querySelectorAll(".sz").forEach(function(b){ var d=l?Math.abs(+b.dataset.lv-l):99; b.setAttribute("aria-pressed","false"); if(d<bd){ bd=d; best=b; } }); if(best&&l) best.setAttribute("aria-pressed","true"); var c=st.color, k=0.45, n=parseInt(c.slice(1),16), r=(n>>16)&255, g=(n>>8)&255, bl=n&255; bar.style.setProperty("--pci","rgb("+Math.round(r+(255-r)*k)+","+Math.round(g+(255-g)*k)+","+Math.round(bl+(255-bl)*k)+")"); var f=$q("#afh"); if(f) f.setAttribute("aria-pressed",st.finger); })(); $q("#afi").setAttribute("aria-pressed",st.finger); slides.forEach(function(s){ var c=s.querySelector("canvas.ann"); if(c) c.classList.toggle("finger",st.finger||st.tool==="tx"); }); }
   bar.querySelectorAll("[data-k]").forEach(function(b){ b.onclick=function(){ var k=b.dataset.k;
     if(st.tool===k&&(k==="pen"||k==="hl"||k==="er")){ if(pop.hidden||popTool!==k) showPop(b,k); else hidePop(); return; }
     hidePop(); if(k!=="ls") clearSel(); st.tool=k; if(k==="pen"||k==="hl") st.draw=k; sync(); }; });
