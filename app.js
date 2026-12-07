@@ -467,12 +467,12 @@ document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.
 
 /* ---------- كتابة ورسم على السلايدات ---------- */
 var IC={
- pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/>',
- hl:'<path d="M15.5 4.5l4 4-8 8-5 1 1-5 8-8z"/><path d="M3 21h8"/><path d="M13 6.5l4.5 4.5"/>',
- er:'<path d="M20 20H9.5l-5-5a2 2 0 010-2.8l8.7-8.7a2 2 0 012.8 0l5 5a2 2 0 010 2.8L12 20"/><path d="M8 11.5l6.5 6.5"/>',
- tx:'<path d="M5 7V5h14v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
- un:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>',
- re:'<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/>',
+ pen:'<path d="M14.6 3.6l5.8 5.8-9.7 9.7-4.6 1.4 1.4-4.6z"/><path d="M12.4 5.8l5.8 5.8"/><path d="M6.1 15.9l2 2"/><path d="M3.5 20.5l2.6-2.6" stroke-width="1.4"/>',
+ hl:'<path d="M15.2 3.8l5 5-8.6 8.6H7.5l-1-1v-4.1z"/><path d="M6.5 16.4L4 19l2.5.5L9 17"/><path d="M3 21.4h9" stroke-width="1.6"/>',
+ er:'<path d="M19.6 8.2l-4.8-4.8a1.8 1.8 0 00-2.5 0L4.2 11.5a1.8 1.8 0 000 2.5l4.1 4.1h6.2l5.1-5.1a1.8 1.8 0 000-2.5z"/><path d="M7.3 8.4l7.9 7.9"/><path d="M8.3 18.1H20" stroke-width="1.5"/>',
+ tx:'<path d="M2.5 6.5v-2h10v2"/><path d="M7.5 4.5v12"/><path d="M5.5 16.5h4"/><path d="M13.5 10.5v-1.5h8v1.5"/><path d="M17.5 9v8"/><path d="M16 17h3"/>',
+ un:'<path d="M8.5 5L4 9.5 8.5 14"/><path d="M4.5 9.5h9a5.5 5.5 0 010 11H10"/>',
+ re:'<path d="M15.5 5L20 9.5 15.5 14"/><path d="M19.5 9.5h-9a5.5 5.5 0 000 11H14"/>',
  hand:'<path d="M8 13V6a1.5 1.5 0 013 0v5"/><path d="M11 11V4.5a1.5 1.5 0 013 0V11"/><path d="M14 11V6a1.5 1.5 0 013 0v7.5"/><path d="M8 13l-1.7-2.3a1.5 1.5 0 00-2.4 1.8L7 18.5A5 5 0 0011 21h2.5a5.5 5.5 0 005.5-5.5V12"/>',
  scroll:'<rect x="5" y="3" width="14" height="8" rx="1.8"/><rect x="5" y="13" width="14" height="8" rx="1.8"/>',
  page:'<rect x="6" y="4" width="12" height="16" rx="1.8"/><path d="M2.5 12l1.8-1.8M2.5 12l1.8 1.8M21.5 12l-1.8-1.8M21.5 12l-1.8 1.8"/>',
@@ -483,9 +483,9 @@ var IC={
  chevd:'<path d="M6 9l6 6 6-6"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
  share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',
- ls:'<path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5-8-2.2-8-5 3.6-5 8-5z" stroke-dasharray="3 2.4"/><path d="M8.5 13.6c-.8 1.4-.7 2.9.6 3.6 1.3.7 2.4-.1 2.4-1.2"/>',
+ ls:'<path d="M12 4c4.4 0 8 2.2 8 5s-3.6 5-8 5c-1 0-1.9-.1-2.8-.3" stroke-dasharray="3.2 2.6"/><path d="M5 11.4C4.4 10.7 4 9.9 4 9c0-2.8 3.6-5 8-5" stroke-dasharray="3.2 2.6"/><path d="M9.2 13.7c-.3 1.9-1.2 3.2-2.9 4.1 2.6.5 5.2.1 5.2-2.2 0-1-.9-1.7-2.3-1.9z"/>',
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
- back:'<path d="M15 5l-7 7 7 7"/>',
+ back:'<path d="M14.5 5.5L8 12l6.5 6.5" stroke-width="2.4"/>',
  list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/>',
  paper:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
@@ -495,16 +495,16 @@ function svg(n){ return '<svg viewBox="0 0 24 24" width="22" height="22" fill="n
 function ib(attrs,label,icon){ return '<button '+attrs+' title="'+label+'" aria-label="'+label+'">'+(icon?svg(icon):"")+'</button>'; }
 var AN={off:null};
 var FONTS=[["","IBM Plex (افتراضي)"],["'Cairo',sans-serif","Cairo"],["'Tajawal',sans-serif","Tajawal"],["'Amiri',serif","Amiri"],["'Noto Naskh Arabic',serif","Naskh"]];
-var ACOL=["#1565c0","#111111","#c62828","#2e7d32"];
+var ACOL=["#111111","#1565c0","#c62828","#2e7d32","#7b3fe4"];
 function annot(stage,key){
   if(AN.off){ AN.off(); AN.off=null; }
   var data=(S.ink[key]=S.ink[key]||{}); if(!data.items) data.items=[];
   var pref=(S.pref=S.pref||{ff:"",fs:1}); pref.lv=pref.lv||{pen:3,hl:4,er:4};
-  var st={tool:"pen",draw:"pen",color:ACOL[0],finger:false}, undo=[], redo=[], slides=[].slice.call(stage.querySelectorAll(".slide"));
+  var st={tool:"pen",draw:"pen",color:ACOL[1],finger:false}, undo=[], redo=[], slides=[].slice.call(stage.querySelectorAll(".slide"));
   function widthFor(t){ var l=pref.lv[t]||3; return t==="hl"?4+3*l:0.6+0.9*l; }
   function eraseR(){ return 8+3*(pref.lv.er||4); }
   var bar=document.createElement("div"); bar.className="atool";
-  bar.innerHTML='<div class="g">'+ib('data-k="pen"','قلم (اضغط مرة ثانية للسماكة)','pen')+ib('data-k="hl"','ماركر (اضغط مرة ثانية للسماكة)','hl')+ib('data-k="er"','ممحاة','er')+ib('data-k="ls"','تحديد حر','ls')+ib('data-k="tx"','نص','tx')+'<button id="acol" class="acol" aria-label="اللون" title="اللون"><span></span></button></div><i class="sep"></i><div class="g sws">'+ACOL.map(function(c){return '<button class="sw" data-c="'+c+'" aria-label="لون" title="لون"><span style="background:'+c+'"></span></button>';}).join("")+'</div><i class="sep"></i><div class="g">'+ib('id="aun"','تراجع','un')+ib('id="are"','إعادة','re')+'</div><i class="sep"></i><div class="g"><button id="azr" class="tx" title="إعادة الحجم 100%" aria-label="إعادة الحجم" hidden>100%</button>'+ib('id="afs"','ملء الشاشة','fs')+ib('id="amore"','المزيد','more')+'</div>';
+  bar.innerHTML='<div class="g tp"><div class="tr">'+ib('data-k="pen"','قلم (اضغط مرة ثانية للسماكة)','pen')+ib('data-k="hl"','ماركر (اضغط مرة ثانية للسماكة)','hl')+ib('data-k="er"','ممحاة','er')+ib('data-k="ls"','تحديد حر','ls')+ib('data-k="tx"','نص','tx')+'<button id="acol" class="acol" aria-label="اللون" title="اللون"><span></span></button></div><div class="g sws cr">'+ACOL.map(function(c){return '<button class="sw" data-c="'+c+'" aria-label="لون" title="لون"><span style="background:'+c+'"></span></button>';}).join("")+'</div></div><i class="sep"></i><div class="g ur">'+ib('id="aun"','تراجع','un')+ib('id="are"','إعادة','re')+'</div><i class="sep"></i><div class="g"><button id="azr" class="tx" title="إعادة الحجم 100%" aria-label="إعادة الحجم" hidden>100%</button>'+ib('id="afs"','ملء الشاشة','fs')+ib('id="amore"','المزيد','more')+'</div>';
   var menu=document.createElement("div"); menu.className="amenu"; menu.hidden=true; menu.setAttribute("dir","rtl");
   menu.innerHTML='<div class="mrow"><select id="aff" aria-label="الخط">'+FONTS.map(function(f,i){return '<option value="'+i+'">'+f[1]+'</option>';}).join("")+'</select><button id="afm" aria-label="تصغير الخط" title="تصغير الخط">A−</button><button id="afp" aria-label="تكبير الخط" title="تكبير الخط">A+</button></div><div class="msep"></div><button id="avw"></button><button id="afi">'+svg("hand")+'<span>الرسم بالإصبع</span></button><button id="ahd"></button><div class="msep"></div><button id="aol">'+svg("list")+'<span>فهرس الشرائح</span></button><button id="apa"></button><div class="msep"></div><button id="ash">'+svg("share")+'<span>مشاركة PDF (لـ Notability)</span></button><button id="atb">'+svg("chev")+'<span>إخفاء شريط الأدوات</span></button>';
   document.body.appendChild(menu);
@@ -983,7 +983,7 @@ function annot(stage,key){
   if(pref.hide===undefined){ pref.hide=true; }
   document.body.classList.add("reader");
   var rb=document.createElement("button"); rb.className="rd-back"; rb.setAttribute("aria-label","رجوع"); rb.innerHTML=svg("back"); document.body.appendChild(rb);
-  rb.onclick=function(){ var p=bmBase.split("-"); if(history.length>1) history.back(); else location.hash=p[0]==="topic"?"#course-"+p[1]:"#courses"; };
+  rb.onclick=function(){ if(fsOn){ exitFs(); return; } var p=bmBase.split("-"); if(history.length>1) history.back(); else location.hash=p[0]==="topic"?"#course-"+p[1]:"#courses"; };
   menu.insertAdjacentHTML("afterbegin",'<button id="afs2">'+svg("fs")+'<span>ملء الشاشة</span></button><div class="msep"></div>'); menu.querySelector("#afs2").onclick=function(){ hideMenu(); $q("#afs").click(); };
   menu.insertAdjacentHTML("afterbegin",'<button id="azr2">'+svg("fs")+'<span>عرض مناسب لعرض الشاشة (100%)</span></button>'); menu.querySelector("#azr2").onclick=function(){ hideMenu(); zbtn.click(); };
   var _off3=AN.off; AN.off=function(){ _off3(); document.body.classList.remove("reader"); rb.remove(); zl.remove(); };
