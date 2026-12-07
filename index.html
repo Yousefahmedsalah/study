@@ -517,6 +517,47 @@ body.reader .atool .tp .op[aria-pressed="true"]{box-shadow:0 0 0 1.5px #3b8cff;b
 .apop.thk{touch-action:none}
 body.reader .atool .tp>.g{margin:0!important}
 @media (min-width:701px){body.reader .atool .tp{width:500px}}
+/* ---- شبكة أعمدة: كل أداة فوقها/تحتها لونها وحجمها ---- */
+body.reader .atool .tp{width:auto!important;min-width:0}
+body.reader .atool .tr,body.reader .atool .tp .cr{display:grid!important;grid-template-columns:repeat(10,40px);justify-items:center;align-items:center;gap:0!important;padding-left:10px;padding-right:10px}
+body.reader .atool .tr{padding-top:4px;padding-bottom:2px}
+body.reader .atool .tp .cr{padding-top:5px;padding-bottom:6px}
+body.reader .atool .tr .vs,body.reader .atool .cr .vs{display:none}
+body.reader .atool .tr button{min-width:36px;min-height:34px;padding:0;width:36px;height:34px}
+body.reader .atool .tr .ni{width:24px;height:24px}
+body.reader .atool .tr svg{width:24px;height:24px}
+body.reader .atool .tr #afh{grid-column:7;position:relative}
+body.reader .atool .tr #afh::before{content:"";position:absolute;left:-2px;top:2px;bottom:2px;width:1px;background:rgba(255,255,255,.14)}
+body.reader .atool .tr button[aria-pressed="true"]::after{left:6px;right:6px}
+body.reader .atool .tp .sw{min-width:30px;min-height:30px;width:30px;height:30px}
+body.reader .atool .tp .sw span{width:22px;height:22px}
+body.reader .atool .tp .acol.plus{grid-column:6;width:26px;min-width:26px;height:26px;min-height:26px;font-size:18px}
+body.reader .atool .tp .sz{width:28px;min-width:28px;height:28px;min-height:28px}
+body.reader .atool .tp .sz[data-lv="9"]{width:30px;height:30px;min-width:30px;min-height:30px}
+body.reader .atool .tp .sz[data-lv="2"]{grid-column:7;position:relative}
+body.reader .atool .tp .sz[data-lv="5"]{grid-column:8}
+body.reader .atool .tp .sz[data-lv="9"]{grid-column:9}
+body.reader .atool .tp .sz[data-lv="2"]::before{content:"";position:absolute;left:-7px;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.14)}
+body.reader .atool .tp .pv{grid-column:10;width:34px;height:26px;position:relative}
+body.reader .atool .tp .pv svg{width:30px;height:22px}
+body.reader .atool .tp .pv::before{content:"";position:absolute;left:-3px;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.14)}
+body.reader .atool .tp .sw[aria-pressed="true"] span{width:22px;height:22px}
+body.reader .atool .ur button{min-width:36px;min-height:34px}
+body.reader .atool .ur .ni{width:24px;height:24px}
+body.reader .atool .ur button svg{width:23px;height:23px}
+body.reader .atool .ur{padding:2px 6px}
+.rd-back{width:36px;height:36px}.rd-back svg{width:20px;height:20px}
+@media (max-width:700px){
+ body.reader .atool .tr,body.reader .atool .tp .cr{grid-template-columns:repeat(10,1fr);padding-left:6px;padding-right:6px}
+ body.reader .atool .tr button{width:100%;min-width:0}
+ body.reader .atool .ur button{min-width:30px}
+ body.reader .atool .tp .sw{min-width:26px;width:26px;height:26px;min-height:26px}
+ body.reader .atool .tp .sw span,body.reader .atool .tp .sw[aria-pressed="true"] span{width:20px;height:20px}
+ body.reader .atool .tp .sz{width:24px;min-width:24px;height:24px;min-height:24px}
+ body.reader .atool .tp .sz[data-lv="9"]{width:26px;min-width:26px;height:26px;min-height:26px}
+ body.reader .atool .tp .acol.plus{width:24px;min-width:24px;height:24px;min-height:24px}
+ body.reader:not(.tb-off) .stage:not(.fs){padding-top:calc(env(safe-area-inset-top,0px) + 136px)}
+}
 /* زر الخروج: دائرة رمادية بسهم "<" مثل Notability، ويظهر كذلك في ملء الشاشة */
 .rd-back{width:40px;height:40px;background:rgba(150,152,156,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none;color:#f4f5f7}
 .rd-back svg{width:22px;height:22px}
