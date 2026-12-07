@@ -737,8 +737,8 @@ function annot(stage,key){
   /* ---- رفض الكف: أثناء الكتابة بالقلم تُهمل اللمسات ---- */
   var penDown=false, penT=0, penUsed=0, tsY=null;
   /* لمسة كف: مساحة تلامس كبيرة أو أثناء ملامسة القلم للشاشة، بدون حظر التمرير بالإصبع بعد رفع القلم */
-  function palmLike(e){ if((e.width||0)>26||(e.height||0)>26) return true; return penDown; }
-  function penBusy(){ var d=Date.now()-penT; return d<450||(penDown&&d<4000); }
+  function palmLike(e){ var big=Math.max(e.width||0,e.height||0), recent=Date.now()-penUsed<6000; if(big>(recent?30:110)) return true; return penDown&&Date.now()-penT<1500; }
+  function penBusy(){ var d=Date.now()-penT; return d<450||(penDown&&d<1500); }
   function onPenEv(e){ if(e.pointerType!=="pen") return; if(e.type==="pointerdown"){ penUsed=Date.now(); if(tsY&&Date.now()-tsY.t<650){ stopGlide(); if(tsY.el) tsY.el.scrollTop=tsY.st; else window.scrollTo(window.scrollX,tsY.y); } tsY=null; } penT=Date.now(); palmArm(); stopGlide(); if(e.type==="pointerdown") penDown=true; else if(e.type==="pointerup"||e.type==="pointercancel") penDown=false; }
   ["pointerdown","pointermove","pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,onPenEv,true); });
   function onTmPalm(e){ if(penBusy()&&e.cancelable) e.preventDefault(); }
