@@ -1017,7 +1017,7 @@ function annot(stage,key){
   document.body.classList.add("reader");
   var rb=document.createElement("button"); rb.className="rd-back"; rb.setAttribute("aria-label","رجوع"); rb.innerHTML=svg("back"); document.body.appendChild(rb);
   rb.onclick=function(){ if(fsOn){ exitFs(); return; } var p=bmBase.split("-"); if(history.length>1) history.back(); else location.hash=p[0]==="topic"?"#course-"+p[1]:"#courses"; };
-  menu.insertAdjacentHTML("afterbegin",'<button id="afs2">'+svg("fs")+'<span>ملء الشاشة</span></button><div class="msep"></div>'); menu.querySelector("#afs2").onclick=function(){ hideMenu(); $q("#afs").click(); };
+  menu.insertAdjacentHTML("beforeend",'<div class="msep"></div><div style="padding:4px 14px 6px;font-size:.78rem;color:var(--muted)">الإصدار: '+(window.APP_VER||"?")+'</div>'); menu.insertAdjacentHTML("afterbegin",'<button id="afs2">'+svg("fs")+'<span>ملء الشاشة</span></button><div class="msep"></div>'); menu.querySelector("#afs2").onclick=function(){ hideMenu(); $q("#afs").click(); };
   menu.insertAdjacentHTML("afterbegin",'<button id="azr2">'+svg("fs")+'<span>عرض مناسب لعرض الشاشة (100%)</span></button>'); menu.querySelector("#azr2").onclick=function(){ hideMenu(); zbtn.click(); };
   var _off3=AN.off; AN.off=function(){ _off3(); document.body.classList.remove("reader"); rb.remove(); zl.remove(); };
 
