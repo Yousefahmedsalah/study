@@ -558,6 +558,15 @@ body.reader .atool .ur{padding:2px 6px}
  body.reader .atool .tp .acol.plus{width:24px;min-width:24px;height:24px;min-height:24px}
  body.reader:not(.tb-off) .stage:not(.fs){padding-top:calc(env(safe-area-inset-top,0px) + 136px)}
 }
+body.reader .atool .tp .opr .sz{width:34px;min-width:34px;height:34px;min-height:34px;background:#5a5a5e;grid-column:auto;position:static}
+body.reader .atool .tp .opr .sz::before{display:none}
+body.reader .atool .tp .opr .sz .d{display:block;background:#eeeef2}
+body.reader .atool .tp .opr .sz[data-lv="2"] .d{width:10px;height:10px}
+body.reader .atool .tp .opr .sz[data-lv="5"] .d{width:15px;height:15px}
+body.reader .atool .tp .opr .sz[data-lv="9"] .d{width:21px;height:21px}
+body.reader .atool .tp .opr .sz[data-lv="9"]{background:#5a5a5e}
+body.reader .atool .tp .opr .vs{display:block;width:1px;height:30px;background:rgba(255,255,255,.14);margin:0 4px}
+body.reader .atool .tp .opr .sz[aria-pressed="true"]{box-shadow:0 0 0 1.5px #3b8cff}
 /* زر الخروج: دائرة رمادية بسهم "<" مثل Notability، ويظهر كذلك في ملء الشاشة */
 .rd-back{width:40px;height:40px;background:rgba(150,152,156,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none;color:#f4f5f7}
 .rd-back svg{width:22px;height:22px}
