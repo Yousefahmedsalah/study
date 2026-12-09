@@ -17,7 +17,7 @@ window.FILL("elec",[
  practice:[
   {q:r`Find the equivalent resistance of $6\,\Omega$ in series with ($3\,\Omega\parallel6\,\Omega$).`,src:"Reduction",ans:r`$6+2=8\,\Omega$`},
   {q:r`A $12\,\text{V}$ source feeds $2\,\Omega$ in series with $4\,\Omega$. Find the voltage across the $4\,\Omega$ resistor and the power it absorbs.`,src:"Voltage divider",ans:r`$8\,\text{V}$ ؛ $16\,\text{W}$`},
-  {q:r`If $I_o=2\,\text{mA}$ in a given circuit, find the source current using KCL and KVL (see the question file).`,src:"Midterm style",ans:"طبّق KCL عند العقدة ثم KVL بالحلقة. راجع ملف الأسئلة 01."}
+  {q:r`For the circuit shown, $I_o=2\,\text{mA}$. Find $V_A$ using KCL and KVL.`,src:"Midterm Spring 2025",ans:r`خذ السلك السفلي أرضي. $I_o=2\,\text{mA}$ في الـ $1\,\text{k}\Omega$ اليسار ⇒ العقدة اليسار $=2\,\text{V}$، ومصدر $6\,\text{V}$ يعطي المنتصف $=8\,\text{V}$. KCL عند العقدة العلوية والعقدة اليمين: $V_R=-12\,\text{V}$ ، $V_T=-38\,\text{V}$ ⇒ $V_A=V_T-8=-46\,\text{V}$ (تفاصيل الحل بملف الأسئلة 01).`}
  ]},
 {id:"e2",title:"Source Transformation",ar:"تحويل المصادر",lec:"ملف الأسئلة 02",mins:50,
  explain:[
@@ -31,7 +31,7 @@ window.FILL("elec",[
  ],
  practice:[
   {q:r`Convert a $10\,\text{V}$ source in series with $5\,\Omega$ to a current-source equivalent.`,src:"Basic",ans:r`$2\,\text{A}$ in parallel with $5\,\Omega$`},
-  {q:r`Find $I_o$ in the circuit of the question file using source transformation.`,src:"Midterm style",ans:"حوّل المصادر تدريجياً. راجع ملف الأسئلة 02."}
+  {q:r`For the circuit shown, find the current $I_o$ using source transformation.`,src:"Midterm (question file 02, Q1)",ans:r`$6\,\text{V}+2\,\Omega\to3\,\text{A}\parallel2\,\Omega$ ، $4\,\text{V}+6\,\Omega\to\tfrac23\,\text{A}\parallel6\,\Omega$ ، ثم اجمع واختزل ⇒ $I_o=\tfrac{15}{7}\approx2.14\,\text{A}$ (تفاصيل الحل بملف الأسئلة 02).`}
  ]},
 {id:"e3",title:"Nodal Analysis",ar:"التحليل العقدي",lec:"ملف الأسئلة 03",mins:70,
  explain:[
@@ -44,7 +44,7 @@ window.FILL("elec",[
  ],
  practice:[
   {q:r`Write the nodal equation for a node connected to $V_a$ through $3\,\Omega$, to ground through $6\,\Omega$, with a $2\,\text{A}$ source entering it.`,src:"Setup",ans:r`$\dfrac{V-V_a}{3}+\dfrac V6=2$`},
-  {q:"Solve the nodal-analysis problems in the question file (03) and compare your answers.",src:"Midterm style",ans:"راجع ملف الأسئلة 03."}
+  {q:r`For the circuit shown, find the value of $V_0$ using nodal analysis.`,src:"Midterm (question file 03, Q2)",ans:r`مصدر $6\,\text{V}$ يثبّت $V_A=6\,\text{V}$، ومصدر $12\,\text{V}$ يعمل supernode: $V_C=V_B+12$. حل معادلتي KCL ⇒ $V_B=2.4\,\text{V}$ ⇒ $V_0=V_C=14.4\,\text{V}$.`}
  ]},
 {id:"e4",title:"Mesh Analysis",ar:"تحليل الحلقات",lec:"ملف الأسئلة 04",mins:60,
  explain:[
@@ -56,7 +56,7 @@ window.FILL("elec",[
    steps:[["① حلقة 1",r`$(2+4)I_1-4I_2=10$`],["② حلقة 2",r`$-4I_1+(4+6)I_2=-4$`],["③ حل",r`$I_1=1.909\,\text{A},\quad I_2=0.364\,\text{A}$`],["④ مشتركة",r`$I_{4\Omega}=I_1-I_2=1.545\,\text{A}$`]],answer:r`$I_1=1.909\,\text{A},\;I_2=0.364\,\text{A},\;I_{4\Omega}=1.545\,\text{A}$`}
  ],
  practice:[
-  {q:r`Find $I_A$ such that $V_o=4\,\text{V}$ in a given circuit using mesh analysis (see question file 04).`,src:"Midterm style",ans:"اكتب KVL لكل حلقة وعوّض شرط V_o = 4 V. راجع ملف الأسئلة 04."}
+  {q:r`For the circuit shown, find the value of $V_0$ using mesh analysis.`,src:"Midterm (question file 04, Q1)",ans:r`مصدر الـ $2\,\text{mA}$ مشترك بين حلقتين (supermesh أو تيار حلقة $=2\,\text{mA}$). حل معادلات KVL ⇒ طرفا الـ $2\,\text{k}\Omega$ بالنص: $9.33\,\text{V}$ و $6.67\,\text{V}$ ⇒ $V_0=\tfrac83\approx2.67\,\text{V}$.`}
  ]},
 {id:"e5",title:"Superposition & Norton",ar:"التراكب ونورتن",lec:"ملف الأسئلة 05",mins:60,
  explain:[

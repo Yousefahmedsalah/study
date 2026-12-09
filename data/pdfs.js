@@ -342,7 +342,7 @@ window.PDFS={
    ],
    "file": "pdf/ci-q08.pdf",
    "ar": "المحولات",
-   "pages": 11
+   "pages": 14
   },
   {
    "t": "e9",
@@ -351,7 +351,7 @@ window.PDFS={
    ],
    "file": "pdf/ci-q09.pdf",
    "ar": "آلات التيار المستمر",
-   "pages": 7
+   "pages": 9
   },
   {
    "t": "e10",
@@ -360,7 +360,7 @@ window.PDFS={
    ],
    "file": "pdf/ci-q10.pdf",
    "ar": "آلات الحث والثلاثي الطور",
-   "pages": 7
+   "pages": 9
   },
   {
    "t": "x",
