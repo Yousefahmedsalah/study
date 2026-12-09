@@ -1,0 +1,2 @@
+/* طبقة شرح جديدة: تستبدل explain و summary لكل موضوع فقط (الأمثلة والتمارين تبقى). لإرجاع القديم: احذف سطور xp-*.js من index.html. */
+window.XP=function(c,arr){ var C=window.COURSES[c]; if(!C) return; arr.forEach(function(t){ var i=C.topics.map(function(x){return x.id;}).indexOf(t.id); if(i<0) return; var n={}, o=C.topics[i]; for(var k in o) n[k]=o[k]; if(t.explain&&t.explain.length) n.explain=t.explain; if(t.summary&&t.summary.length) n.summary=t.summary; C.topics[i]=n; }); };
