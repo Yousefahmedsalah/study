@@ -887,7 +887,7 @@ function annot(stage,key){
       if(sc0&&e.pointerId===sc0.id){
         if(penBusy()){ sc0=null; e.preventDefault(); return; }
         e.preventDefault();
-        if(!sc0.ax){ var ax0=Math.abs(e.clientX-sc0.x0), ay0=Math.abs(e.clientY-sc0.y0); if(ax0+ay0<8) return; clearTimeout(lpT); sc0.ax=(Z>1.001)?"free":(((fsOn||paged)&&ax0>ay0*1.8)?"h":"v"); }
+        if(!sc0.ax){ var ax0=Math.abs(e.clientX-sc0.x0), ay0=Math.abs(e.clientY-sc0.y0); if(ax0+ay0<18) return; clearTimeout(lpT); sc0.ax=(Z>1.001)?"free":(((fsOn||paged)&&ax0>ay0*1.8)?"h":"v"); }
         var dy=e.clientY-sc0.last, dxm=e.clientX-sc0.x; sc0.last=e.clientY; sc0.x=e.clientX;
         if(sc0.ax==="v") scrollQ(0,-dy); else if(sc0.ax==="free") scrollQ(-dxm,-dy);
         var t=performance.now(); sc0.samples.push([t,e.clientX,e.clientY]); while(sc0.samples.length>2&&t-sc0.samples[0][0]>90) sc0.samples.shift(); return; }
