@@ -592,7 +592,7 @@ function annot(stage,key){
   function pair(e){ if(!pz||!pz.ids) return null; var o=[]; for(var i=0;i<e.touches.length;i++){ var q=e.touches[i]; if(q.identifier===pz.ids[0]) o[0]=q; else if(q.identifier===pz.ids[1]) o[1]=q; } return (o[0]&&o[1])?o:null; }
   /* زوم حيّ: كل إطار يغيّر التخطيط الحقيقي (نفس نتيجة الإفلات)، فلا يظهر أي فرق أو حواف سوداء بين أثناء الحركة وبعدها */
   var liveZ=false, zRaf=0, pinchT=0;
-  function zs(e){ var sm=[].slice.call(e.touches).filter(function(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0)<73; }); if(!pz&&sm.length>=2&&!penBusy()){ pinching=true; liveZ=true; stopGlide(); var t=sm, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz={ids:[t[0].identifier,t[1].identifier],zs:Z,d0:Math.max(pd(t),30),z0:Z,f0x:fx,f0y:fy,fx:fx,fy:fy,zn:Z,els:null}; stage.classList.add("pinching"); } }
+  function zs(e){ var sm=[].slice.call(e.touches).filter(function(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0)<(window.PALM||73); }); if(!pz&&sm.length>=2&&!penBusy()){ pinching=true; liveZ=true; stopGlide(); var t=sm, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz={ids:[t[0].identifier,t[1].identifier],zs:Z,d0:Math.max(pd(t),30),z0:Z,f0x:fx,f0y:fy,fx:fx,fy:fy,zn:Z,els:null}; stage.classList.add("pinching"); } }
   /* زوم حيّ بالتحويل فقط (GPU): لا إعادة تخطيط ولا تمرير أثناء القرصة، ثم تثبيت واحد عند الإفلات */
   function zAdd(p,o){ var w=o.w, q=o.q, s=w.querySelector(".slide"), sl=w.scrollLeft, st=w.scrollTop, sr=s?s.getBoundingClientRect():null; o.vl=sr?sr.left:q.left; o.vw=sr?sr.width:(q.right-q.left); w.classList.add("pzl"); if(s){ s.style.translate=(-sl)+"px "+(-st)+"px"; var sr2=s.getBoundingClientRect(), fx2=sr.left-sr2.left, fy2=sr.top-sr2.top; if(Math.abs(fx2)>0.5||Math.abs(fy2)>0.5) s.style.translate=(-sl+fx2)+"px "+(-st+fy2)+"px"; } w.__pz=[sl,st]; w.style.transformOrigin=(p.f0x-q.left)+"px "+(p.f0y-q.top)+"px"; w.style.willChange="transform"; p.els.push(w); o.on=true; o.cm=false; }
   function zExtend(p,r){ var vh=window.innerHeight, lo=p.f0y+(0-p.fy)/r-90, hi=p.f0y+(vh-p.fy)/r+90; p.all.forEach(function(o){ if(!o.on&&o.q.bottom>lo&&o.q.top<hi) zAdd(p,o); }); }
@@ -760,8 +760,8 @@ function annot(stage,key){
   var penDown=false, penT=0, penUsed=0, tsY=null;
   /* لمسة كف: مساحة تلامس كبيرة أو أثناء ملامسة القلم للشاشة، بدون حظر التمرير بالإصبع بعد رفع القلم */
   function tRad(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0); }
-  var BIG=73, bigT=[];
-  function noteBig(e){ var n=performance.now(); bigT=bigT.filter(function(b){ return n-b.t<20000; }); for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(tRad(t)>=BIG) bigT.push({x:t.clientX,y:t.clientY,t:n,id:t.identifier}); } }
+  window.PALM=(function(){ try{ var v=parseInt(localStorage.getItem("palmBig")); if(v>=30&&v<=200) return v; }catch(_e){} return 73; })(); var bigT=[];
+  function noteBig(e){ var n=performance.now(); bigT=bigT.filter(function(b){ return n-b.t<20000; }); for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(tRad(t)>=window.PALM) bigT.push({x:t.clientX,y:t.clientY,t:n,id:t.identifier}); } }
   document.addEventListener("touchstart",noteBig,{passive:true,capture:true});
   function endBig(e){ if(!e.touches||e.touches.length===0){ bigT=[]; return; } for(var i=0;i<e.changedTouches.length;i++){ var id=e.changedTouches[i].identifier; bigT=bigT.filter(function(b){ return b.id!==id; }); } }
   document.addEventListener("touchend",endBig,{passive:true,capture:true}); document.addEventListener("touchcancel",endBig,{passive:true,capture:true});
@@ -770,7 +770,7 @@ function annot(stage,key){
   function penBusy(){ var d=Date.now()-penT; return d<120||(penDown&&d<400); }
   function onPenEv(e){ if(e.pointerType!=="pen") return; if(e.type==="pointermove"&&!penDown&&!e.buttons&&!(e.pressure>0)) return; if(e.type==="pointerdown"){ penUsed=Date.now(); if(tsY&&Date.now()-tsY.t<650){ stopGlide(); if(tsY.el) tsY.el.scrollTop=tsY.st; else window.scrollTo(window.scrollX,tsY.y); } tsY=null; } penT=Date.now(); palmArm(); stopGlide(); if(e.type==="pointerdown") penDown=true; else if(e.type==="pointerup"||e.type==="pointercancel") penDown=false; }
   ["pointerdown","pointermove","pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,onPenEv,true); });
-  function onTmPalm(e){ if(!e.cancelable) return; var all=e.changedTouches.length>0; for(var i=0;i<e.changedTouches.length;i++){ if(tRad(e.changedTouches[i])<BIG) all=false; } if(all||penBusy()) e.preventDefault(); }
+  function onTmPalm(e){ if(!e.cancelable) return; var all=e.changedTouches.length>0; for(var i=0;i<e.changedTouches.length;i++){ if(tRad(e.changedTouches[i])<window.PALM) all=false; } if(all||penBusy()) e.preventDefault(); }
   document.addEventListener("touchmove",onTmPalm,{passive:false}); var palmOn=true, palmT=0; function palmArm(){}
   function noSel(e){ var t=e.target; if(t&&t.closest&&t.closest("input,textarea")) return; e.preventDefault(); }
   document.addEventListener("selectstart",noSel); document.addEventListener("contextmenu",noSel); document.addEventListener("gesturestart",noSel);
@@ -1025,7 +1025,7 @@ function annot(stage,key){
   document.body.classList.add("reader");
   var rb=document.createElement("button"); rb.className="rd-back"; rb.setAttribute("aria-label","رجوع"); rb.innerHTML=svg("back"); document.body.appendChild(rb);
   rb.onclick=function(){ if(fsOn){ exitFs(); return; } var p=bmBase.split("-"); if(history.length>1) history.back(); else location.hash=p[0]==="topic"?"#course-"+p[1]:"#courses"; };
-  menu.insertAdjacentHTML("beforeend",'<div class="msep"></div><div style="padding:4px 14px 6px;font-size:.78rem;color:var(--muted)">الإصدار: '+(window.APP_VER||"?")+'</div>'); menu.insertAdjacentHTML("afterbegin",'<button id="afs2">'+svg("fs")+'<span>ملء الشاشة</span></button><div class="msep"></div>'); menu.querySelector("#afs2").onclick=function(){ hideMenu(); $q("#afs").click(); };
+  menu.insertAdjacentHTML("beforeend",'<div class="msep"></div><div id="palmrow" style="display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:.85rem"><span>حجم الكف</span><button id="palmM" style="min-width:40px;min-height:36px">−</button><b id="palmv"></b><button id="palmP" style="min-width:40px;min-height:36px">+</button></div>'); (function(){ var pv=menu.querySelector("#palmv"); function sh(){ pv.textContent=window.PALM; } sh(); function set(d){ window.PALM=Math.max(30,Math.min(200,window.PALM+d)); try{ localStorage.setItem("palmBig",window.PALM); }catch(_e){} sh(); } menu.querySelector("#palmM").onclick=function(e){ e.stopPropagation(); set(-10); }; menu.querySelector("#palmP").onclick=function(e){ e.stopPropagation(); set(10); }; })(); menu.insertAdjacentHTML("beforeend",'<div class="msep"></div><div style="padding:4px 14px 6px;font-size:.78rem;color:var(--muted)">الإصدار: '+(window.APP_VER||"?")+'</div>'); menu.insertAdjacentHTML("afterbegin",'<button id="afs2">'+svg("fs")+'<span>ملء الشاشة</span></button><div class="msep"></div>'); menu.querySelector("#afs2").onclick=function(){ hideMenu(); $q("#afs").click(); };
   menu.insertAdjacentHTML("afterbegin",'<button id="azr2">'+svg("fs")+'<span>عرض مناسب لعرض الشاشة (100%)</span></button>'); menu.querySelector("#azr2").onclick=function(){ hideMenu(); zbtn.click(); };
   var _off3=AN.off; AN.off=function(){ _off3(); document.body.classList.remove("reader"); rb.remove(); zl.remove(); };
 
