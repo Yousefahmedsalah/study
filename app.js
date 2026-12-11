@@ -761,13 +761,13 @@ function annot(stage,key){
   /* لمسة كف: مساحة تلامس كبيرة أو أثناء ملامسة القلم للشاشة، بدون حظر التمرير بالإصبع بعد رفع القلم */
   function tRad(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0); }
   var BIG=22, bigT=[];
-  function noteBig(e){ var n=performance.now(); bigT=bigT.filter(function(b){ return n-b.t<4000; }); for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(tRad(t)>=BIG) bigT.push({x:t.clientX,y:t.clientY,t:n,id:t.identifier}); } }
+  function noteBig(e){ var n=performance.now(); bigT=bigT.filter(function(b){ return n-b.t<20000; }); for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(tRad(t)>=BIG) bigT.push({x:t.clientX,y:t.clientY,t:n,id:t.identifier}); } }
   document.addEventListener("touchstart",noteBig,{passive:true,capture:true});
   function endBig(e){ for(var i=0;i<e.changedTouches.length;i++){ var id=e.changedTouches[i].identifier; bigT=bigT.filter(function(b){ return b.id!==id; }); } }
   document.addEventListener("touchend",endBig,{passive:true,capture:true}); document.addEventListener("touchcancel",endBig,{passive:true,capture:true});
-  function bigNear(x,y){ var n=performance.now(); return bigT.some(function(b){ return n-b.t<4000&&Math.hypot(b.x-x,b.y-y)<70; }); }
+  function bigNear(x,y){ var n=performance.now(); return bigT.some(function(b){ return Math.hypot(b.x-x,b.y-y)<60; }); }
   function palmLike(e){ return Math.max(e.width||0,e.height||0)>=44||bigNear(e.clientX,e.clientY); }
-  function penBusy(){ var d=Date.now()-penT; return d<300||(penDown&&d<1500); }
+  function penBusy(){ var d=Date.now()-penT; return d<120||(penDown&&d<400); }
   function onPenEv(e){ if(e.pointerType!=="pen") return; if(e.type==="pointerdown"){ penUsed=Date.now(); if(tsY&&Date.now()-tsY.t<650){ stopGlide(); if(tsY.el) tsY.el.scrollTop=tsY.st; else window.scrollTo(window.scrollX,tsY.y); } tsY=null; } penT=Date.now(); palmArm(); stopGlide(); if(e.type==="pointerdown") penDown=true; else if(e.type==="pointerup"||e.type==="pointercancel") penDown=false; }
   ["pointerdown","pointermove","pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,onPenEv,true); });
   function onTmPalm(e){ if(!e.cancelable) return; var all=e.changedTouches.length>0; for(var i=0;i<e.changedTouches.length;i++){ if(tRad(e.changedTouches[i])<BIG) all=false; } if(all||penBusy()) e.preventDefault(); }
