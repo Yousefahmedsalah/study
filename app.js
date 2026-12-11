@@ -759,12 +759,12 @@ function annot(stage,key){
   /* ---- رفض الكف: أثناء الكتابة بالقلم تُهمل اللمسات ---- */
   var penDown=false, penT=0, penUsed=0, tsY=null;
   /* لمسة كف: مساحة تلامس كبيرة أو أثناء ملامسة القلم للشاشة، بدون حظر التمرير بالإصبع بعد رفع القلم */
-  function palmLike(e){ var big=Math.max(e.width||0,e.height||0); if(big>110) return true; return penDown&&Date.now()-penT<1500; }
-  function penBusy(){ var d=Date.now()-penT; return d<300||(penDown&&d<1500); }
+  function palmLike(e){ var big=Math.max(e.width||0,e.height||0); if(big>110) return true; return penBusy(); }
+  function penBusy(){ return penT>0&&(penDown||Date.now()-penT<1800); }
   function onPenEv(e){ if(e.pointerType!=="pen") return; if(e.type==="pointerdown"){ penUsed=Date.now(); if(tsY&&Date.now()-tsY.t<650){ stopGlide(); if(tsY.el) tsY.el.scrollTop=tsY.st; else window.scrollTo(window.scrollX,tsY.y); } tsY=null; } penT=Date.now(); palmArm(); stopGlide(); if(e.type==="pointerdown") penDown=true; else if(e.type==="pointerup"||e.type==="pointercancel") penDown=false; }
   ["pointerdown","pointermove","pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,onPenEv,true); });
-  function onTmPalm(e){ if(penBusy()&&e.cancelable) e.preventDefault(); }
-  var palmOn=false, palmT=0; function palmArm(){ if(!palmOn){ document.addEventListener("touchmove",onTmPalm,{passive:false}); palmOn=true; } clearTimeout(palmT); palmT=setTimeout(function(){ if(!penDown){ document.removeEventListener("touchmove",onTmPalm); palmOn=false; } else palmArm(); },600); }
+  function onTmPalm(e){ var big=false; try{ for(var i=0;i<e.touches.length;i++){ var t=e.touches[i]; if(Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0)>=28) big=true; } }catch(_e){} if((penBusy()||big)&&e.cancelable) e.preventDefault(); }
+  document.addEventListener("touchmove",onTmPalm,{passive:false}); var palmOn=true, palmT=0; function palmArm(){ if(!palmOn){ document.addEventListener("touchmove",onTmPalm,{passive:false}); palmOn=true; } clearTimeout(palmT); palmT=setTimeout(function(){ if(!penBusy()){ document.removeEventListener("touchmove",onTmPalm); palmOn=false; } else palmArm(); },600); }
   function noSel(e){ var t=e.target; if(t&&t.closest&&t.closest("input,textarea")) return; e.preventDefault(); }
   document.addEventListener("selectstart",noSel); document.addEventListener("contextmenu",noSel); document.addEventListener("gesturestart",noSel);
   document.body.classList.add("annot-on");
