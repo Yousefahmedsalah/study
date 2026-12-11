@@ -592,7 +592,7 @@ function annot(stage,key){
   function pair(e){ if(!pz||!pz.ids) return null; var o=[]; for(var i=0;i<e.touches.length;i++){ var q=e.touches[i]; if(q.identifier===pz.ids[0]) o[0]=q; else if(q.identifier===pz.ids[1]) o[1]=q; } return (o[0]&&o[1])?o:null; }
   /* زوم حيّ: كل إطار يغيّر التخطيط الحقيقي (نفس نتيجة الإفلات)، فلا يظهر أي فرق أو حواف سوداء بين أثناء الحركة وبعدها */
   var liveZ=false, zRaf=0, pinchT=0;
-  function zs(e){ var sm=[].slice.call(e.touches).filter(function(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0)<22; }); if(!pz&&sm.length>=2&&!penBusy()){ pinching=true; liveZ=true; stopGlide(); var t=sm, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz={ids:[t[0].identifier,t[1].identifier],zs:Z,d0:Math.max(pd(t),30),z0:Z,f0x:fx,f0y:fy,fx:fx,fy:fy,zn:Z,els:null}; stage.classList.add("pinching"); } }
+  function zs(e){ var sm=[].slice.call(e.touches).filter(function(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0)<34; }); if(!pz&&sm.length>=2&&!penBusy()){ pinching=true; liveZ=true; stopGlide(); var t=sm, fx=(t[0].clientX+t[1].clientX)/2, fy=(t[0].clientY+t[1].clientY)/2; pz={ids:[t[0].identifier,t[1].identifier],zs:Z,d0:Math.max(pd(t),30),z0:Z,f0x:fx,f0y:fy,fx:fx,fy:fy,zn:Z,els:null}; stage.classList.add("pinching"); } }
   /* زوم حيّ بالتحويل فقط (GPU): لا إعادة تخطيط ولا تمرير أثناء القرصة، ثم تثبيت واحد عند الإفلات */
   function zAdd(p,o){ var w=o.w, q=o.q, s=w.querySelector(".slide"), sl=w.scrollLeft, st=w.scrollTop, sr=s?s.getBoundingClientRect():null; o.vl=sr?sr.left:q.left; o.vw=sr?sr.width:(q.right-q.left); w.classList.add("pzl"); if(s){ s.style.translate=(-sl)+"px "+(-st)+"px"; var sr2=s.getBoundingClientRect(), fx2=sr.left-sr2.left, fy2=sr.top-sr2.top; if(Math.abs(fx2)>0.5||Math.abs(fy2)>0.5) s.style.translate=(-sl+fx2)+"px "+(-st+fy2)+"px"; } w.__pz=[sl,st]; w.style.transformOrigin=(p.f0x-q.left)+"px "+(p.f0y-q.top)+"px"; w.style.willChange="transform"; p.els.push(w); o.on=true; o.cm=false; }
   function zExtend(p,r){ var vh=window.innerHeight, lo=p.f0y+(0-p.fy)/r-90, hi=p.f0y+(vh-p.fy)/r+90; p.all.forEach(function(o){ if(!o.on&&o.q.bottom>lo&&o.q.top<hi) zAdd(p,o); }); }
@@ -760,13 +760,13 @@ function annot(stage,key){
   var penDown=false, penT=0, penUsed=0, tsY=null;
   /* لمسة كف: مساحة تلامس كبيرة أو أثناء ملامسة القلم للشاشة، بدون حظر التمرير بالإصبع بعد رفع القلم */
   function tRad(t){ return Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0); }
-  var BIG=22, bigT=[];
+  var BIG=34, bigT=[];
   function noteBig(e){ var n=performance.now(); bigT=bigT.filter(function(b){ return n-b.t<20000; }); for(var i=0;i<e.changedTouches.length;i++){ var t=e.changedTouches[i]; if(tRad(t)>=BIG) bigT.push({x:t.clientX,y:t.clientY,t:n,id:t.identifier}); } }
   document.addEventListener("touchstart",noteBig,{passive:true,capture:true});
   function endBig(e){ for(var i=0;i<e.changedTouches.length;i++){ var id=e.changedTouches[i].identifier; bigT=bigT.filter(function(b){ return b.id!==id; }); } }
   document.addEventListener("touchend",endBig,{passive:true,capture:true}); document.addEventListener("touchcancel",endBig,{passive:true,capture:true});
-  function bigNear(x,y){ var n=performance.now(); return bigT.some(function(b){ return Math.hypot(b.x-x,b.y-y)<60; }); }
-  function palmLike(e){ return Math.max(e.width||0,e.height||0)>=44||bigNear(e.clientX,e.clientY); }
+  function bigNear(x,y){ var n=performance.now(); return bigT.some(function(b){ return Math.hypot(b.x-x,b.y-y)<40; }); }
+  function palmLike(e){ return Math.max(e.width||0,e.height||0)>=64||bigNear(e.clientX,e.clientY); }
   function penBusy(){ var d=Date.now()-penT; return d<120||(penDown&&d<400); }
   function onPenEv(e){ if(e.pointerType!=="pen") return; if(e.type==="pointerdown"){ penUsed=Date.now(); if(tsY&&Date.now()-tsY.t<650){ stopGlide(); if(tsY.el) tsY.el.scrollTop=tsY.st; else window.scrollTo(window.scrollX,tsY.y); } tsY=null; } penT=Date.now(); palmArm(); stopGlide(); if(e.type==="pointerdown") penDown=true; else if(e.type==="pointerup"||e.type==="pointercancel") penDown=false; }
   ["pointerdown","pointermove","pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t,onPenEv,true); });
