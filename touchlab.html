@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>قياس اللمس</title><style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f6fb;color:#1b1f24}
+#bar{position:sticky;top:0;z-index:5;background:#1f3c78;color:#fff;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bar button{font-size:16px;padding:8px 14px;border-radius:8px;border:0;background:#fff;color:#1f3c78}
+#live{font-size:14px;direction:ltr;flex:1;min-width:200px}
+#pad{height:2400px;background:repeating-linear-gradient(#fff 0 59px,#dfe5f3 59px 60px);padding:14px;font-size:15px;line-height:1.7}
+#out{white-space:pre-wrap;direction:ltr;font:12px/1.4 monospace;background:#fff;border:1px solid #ccd;padding:8px;margin:10px;max-height:40vh;overflow:auto}
+</style></head><body>
+<div id="bar"><button id="cp">نسخ النتيجة</button><button id="cl">مسح</button><span id="live">المس الشاشة</span></div>
+<div id="pad"><b>طريقة القياس (ثلاث دقائق):</b><br>
+١) مرّر بإصبعك للأعلى والأسفل عدة مرات.<br>
+٢) اسند كفك على الشاشة كما تكتب، واكتب بالقلم كلمتين.<br>
+٣) كفك مسنود، ومرّر بإصبع تاني بمكان بعيد.<br>
+٤) القلم معلّق فوق الشاشة (بدون لمس) وامرر بإصبعك.<br>
+بعدها اضغط "نسخ النتيجة" وألصقها في المحادثة.</div>
+<div id="out"></div>
+<script>
+var P={}, log=[], T0=performance.now(), out=document.getElementById('out'), live=document.getElementById('live');
+function key(e){return e.pointerType+'#'+e.pointerId}
+document.addEventListener('pointerdown',function(e){P[key(e)]={ty:e.pointerType,id:e.pointerId,t:Math.round(performance.now()-T0),x:Math.round(e.clientX),y:Math.round(e.clientY),w:e.width,h:e.height,wmax:Math.max(e.width,e.height),pr:e.pressure,mv:0,hover:0,sy0:scrollY}},true);
+document.addEventListener('pointermove',function(e){var p=P[key(e)];if(!p){ if(e.pointerType==='pen'){ hv=(window.hv||0)+1; window.hv=hv; live.textContent='pen hover x'+hv; } return;} p.mv=Math.max(p.mv,Math.round(Math.hypot(e.clientX-p.x,e.clientY-p.y))); p.wmax=Math.max(p.wmax,e.width,e.height); p.pmax=Math.max(p.pmax||0,e.pressure);},true);
+function fin(e){var k=key(e),p=P[k];if(!p)return;p.dur=Math.round(performance.now()-T0-p.t);p.dscroll=Math.round(scrollY-p.sy0);p.hv=window.hv||0;add(p);delete P[k];}
+document.addEventListener('pointerup',fin,true);document.addEventListener('pointercancel',function(e){var p=P[key(e)];if(p)p.cancel=1;fin(e)},true);
+var TR={};
+function tr(e){for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];var r=Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0);TR.last=r;TR.max=Math.max(TR.max||0,r);}live.textContent='touch radius '+Math.round(TR.last)+' (max '+Math.round(TR.max)+') n='+e.touches.length;}
+['touchstart','touchmove'].forEach(function(t){document.addEventListener(t,tr,{passive:true,capture:true})});
+document.addEventListener('touchstart',function(e){TR.max=0;tr(e);var r=[];for(var i=0;i<e.touches.length;i++){var t=e.touches[i];r.push(Math.round(Math.max(t.radiusX||t.webkitRadiusX||0,t.radiusY||t.webkitRadiusY||0)));}log.push('TOUCHSTART n='+e.touches.length+' radii='+r.join(','));render();},{passive:true,capture:true});
+function add(p){log.push(p.ty.toUpperCase()+' id'+p.id+' t='+p.t+'ms dur='+p.dur+' contactMax='+p.wmax+' moved='+p.mv+'px scrolled='+p.dscroll+'px pressMax='+(p.pmax||0).toFixed(2)+(p.cancel?' CANCELLED':'')+' penHoverEvents='+p.hv);render();}
+function render(){out.textContent=log.slice(-60).join('\n');out.scrollTop=1e9}
+document.getElementById('cl').onclick=function(){log=[];window.hv=0;render()};
+document.getElementById('cp').onclick=function(){var s='UA: '+navigator.userAgent+'\nviewport '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+'\n'+log.join('\n');if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){live.textContent='تم النسخ'},function(){sel(s)});else sel(s);};
+function sel(s){out.textContent=s;var r=document.createRange();r.selectNodeContents(out);var q=getSelection();q.removeAllRanges();q.addRange(r);live.textContent='حدد النص وانسخه يدويًا'}
+</script></body></html>
