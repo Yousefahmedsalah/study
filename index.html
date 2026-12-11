@@ -265,7 +265,7 @@ body.tb-off .stage.fs{padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
 .apop.selbar button:active{background:rgba(255,255,255,.18)}
 .apop.selbar button[hidden]{display:none}
 .apop.selbar .sdel{color:#ff8a80}
-canvas.ann{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:none}
+canvas.ann{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:none;overscroll-behavior:contain;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#afi,#afh{display:none!important}
 .slide .btn,.slide a,.slide .rv,.slide .mk{position:relative;z-index:2}
 .atx{position:absolute;z-index:3;background:rgba(255,255,255,.9);border:1px dashed #1565c0;border-radius:4px;min-width:140px;font-weight:700;padding:0 4px}
 .stage.paged .sl-wrap{display:none}
@@ -618,47 +618,47 @@ canvas.ann-live{pointer-events:none}
 
 <script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]],processEscapes:true},svg:{fontCache:"none"},startup:{typeset:false}};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async onload="window.typeset&&window.typeset(document.getElementById('view'))"></script>
-<script src="data/thermal.js?v=20261209y"></script>
-<script src="data/diffeq.js?v=20261209y"></script>
-<script src="data/others.js?v=20261209y"></script>
-<script src="data/fill-de.js?v=20261209y"></script>
-<script src="data/fill-th.js?v=20261209y"></script>
-<script src="data/fill-ci.js?v=20261209y"></script>
-<script src="data/fill-mom.js?v=20261209y"></script>
-<script src="data/fill-mf.js?v=20261209y"></script>
-<script src="data/xp.js?v=20261209y"></script>
-<script src="data/xp-diffeq-a.js?v=20261209y"></script>
-<script src="data/xp-diffeq-b.js?v=20261209y"></script>
-<script src="data/xp-diffeq-c.js?v=20261209y"></script>
-<script src="data/xp-elec-a.js?v=20261209y"></script>
-<script src="data/xp-elec-b.js?v=20261209y"></script>
-<script src="data/xp-manuf-a.js?v=20261209y"></script>
-<script src="data/xp-manuf-b.js?v=20261209y"></script>
-<script src="data/xp-mom-a.js?v=20261209y"></script>
-<script src="data/xp-mom-b.js?v=20261209y"></script>
-<script src="data/xp-thermal-a.js?v=20261209y"></script>
-<script src="data/xp-thermal-b.js?v=20261209y"></script>
-<script src="data/xp-pilot.js?v=20261209y"></script>
-<script src="data/xp2-elec-a.js?v=20261209y"></script>
-<script src="data/xp2-elec-b.js?v=20261209y"></script>
-<script src="data/xp2-thermal-a.js?v=20261209y"></script>
-<script src="data/xp2-thermal-b.js?v=20261209y"></script>
-<script src="data/xp3-thermal-ent.js?v=20261209y"></script>
-<script src="data/xp2-diffeq-a.js?v=20261209y"></script>
-<script src="data/xp2-diffeq-b.js?v=20261209y"></script>
-<script src="data/xp2-diffeq-c.js?v=20261209y"></script>
-<script src="data/xp2-manuf-a.js?v=20261209y"></script>
-<script src="data/xp2-manuf-b.js?v=20261209y"></script>
-<script src="data/xp2-manuf-c.js?v=20261209y"></script>
-<script src="data/xp2-mom-a.js?v=20261209y"></script>
-<script src="data/xp2-mom-b.js?v=20261209y"></script>
-<script src="data/xp3-mom-fe.js?v=20261209y"></script>
-<script src="data/pdfs.js?v=20261209y"></script>
-<script src="data/qbank.js?v=20261209y"></script>
-<script src="data/figs-mom.js?v=20261209y"></script>
-<script src="data/figs-ci.js?v=20261209y"></script>
-<script src="extras.js?v=20261209y"></script>
-<script>window.APP_VER="20261209y";</script>
-<script src="app.js?v=20261209y"></script>
+<script src="data/thermal.js?v=20261209z"></script>
+<script src="data/diffeq.js?v=20261209z"></script>
+<script src="data/others.js?v=20261209z"></script>
+<script src="data/fill-de.js?v=20261209z"></script>
+<script src="data/fill-th.js?v=20261209z"></script>
+<script src="data/fill-ci.js?v=20261209z"></script>
+<script src="data/fill-mom.js?v=20261209z"></script>
+<script src="data/fill-mf.js?v=20261209z"></script>
+<script src="data/xp.js?v=20261209z"></script>
+<script src="data/xp-diffeq-a.js?v=20261209z"></script>
+<script src="data/xp-diffeq-b.js?v=20261209z"></script>
+<script src="data/xp-diffeq-c.js?v=20261209z"></script>
+<script src="data/xp-elec-a.js?v=20261209z"></script>
+<script src="data/xp-elec-b.js?v=20261209z"></script>
+<script src="data/xp-manuf-a.js?v=20261209z"></script>
+<script src="data/xp-manuf-b.js?v=20261209z"></script>
+<script src="data/xp-mom-a.js?v=20261209z"></script>
+<script src="data/xp-mom-b.js?v=20261209z"></script>
+<script src="data/xp-thermal-a.js?v=20261209z"></script>
+<script src="data/xp-thermal-b.js?v=20261209z"></script>
+<script src="data/xp-pilot.js?v=20261209z"></script>
+<script src="data/xp2-elec-a.js?v=20261209z"></script>
+<script src="data/xp2-elec-b.js?v=20261209z"></script>
+<script src="data/xp2-thermal-a.js?v=20261209z"></script>
+<script src="data/xp2-thermal-b.js?v=20261209z"></script>
+<script src="data/xp3-thermal-ent.js?v=20261209z"></script>
+<script src="data/xp2-diffeq-a.js?v=20261209z"></script>
+<script src="data/xp2-diffeq-b.js?v=20261209z"></script>
+<script src="data/xp2-diffeq-c.js?v=20261209z"></script>
+<script src="data/xp2-manuf-a.js?v=20261209z"></script>
+<script src="data/xp2-manuf-b.js?v=20261209z"></script>
+<script src="data/xp2-manuf-c.js?v=20261209z"></script>
+<script src="data/xp2-mom-a.js?v=20261209z"></script>
+<script src="data/xp2-mom-b.js?v=20261209z"></script>
+<script src="data/xp3-mom-fe.js?v=20261209z"></script>
+<script src="data/pdfs.js?v=20261209z"></script>
+<script src="data/qbank.js?v=20261209z"></script>
+<script src="data/figs-mom.js?v=20261209z"></script>
+<script src="data/figs-ci.js?v=20261209z"></script>
+<script src="extras.js?v=20261209z"></script>
+<script>window.APP_VER="20261209z";</script>
+<script src="app.js?v=20261209z"></script>
 
 <script>["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script></body></html>
