@@ -210,7 +210,7 @@ function topicSlides(c,t){
   var toc=["الشرح"].concat(t.explain.map(function(b){return b.h;})).slice(1).concat(["الملخص بالعربي","أسئلة محلولة ("+t.examples.length+")","جرّب بنفسك ("+t.practice.length+")"]);
   sl.push('<div class="cover"><span class="tag">'+esc(x.code)+' · '+esc(t.lec)+'</span><h1 class="s-title">'+esc(t.ar)+'</h1><div class="s-sub">'+esc(t.title)+'</div><div class="s-dua">بسم الله، اللهم افتح علينا فتح العارفين وارزقنا الفهم والتوفيق</div></div>');
   sl.push('<h2 class="s-title">المحتويات</h2>'+toc.map(bl).join(""));
-  t.explain.forEach(function(b){ sl.push('<h2 class="s-title">'+esc(b.h)+'</h2>'+lines(b.p).map(bl).join("")+(b.tip?'<div class="tipbox">'+b.tip+'</div>':'')); });
+  t.explain.forEach(function(b){ sl.push('<h2 class="s-title">'+esc(b.h)+'</h2>'+lines(b.p).map(bl).join("")+(b.w?'<hr class="whyhr"><div class="whybox"><b>افهمها أعمق</b>'+lines(b.w).map(bl).join("")+'</div>':'')+(b.tip?'<div class="tipbox">'+b.tip+'</div>':'')); });
   sl.push('<h2 class="s-title">الملخص بالعربي</h2>'+t.summary.map(bl).join(""));
   t.examples.forEach(function(e,i){
     sl.push('<h2 class="s-title">مثال محلول '+(i+1)+'</h2><div class="s-sub">'+esc(e.title)+' <span class="src">('+esc(e.src)+')</span></div><div class="bl" dir="auto">'+e.problem+'</div>'+fig(c,t.id,'e'+i,'q')+'<div class="wspace" aria-hidden="true"></div>');
