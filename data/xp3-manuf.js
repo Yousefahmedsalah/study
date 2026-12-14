@@ -550,7 +550,7 @@ window.XP("manuf",[
    tip:r`$\mathrm{Q1,\ Q2}$ مأخوذة من الشرائح ومنتجة من ملف الأسئلة (غير رسمية).`},
 
   {h:r`أبعاد الأداة وعمليات الـ Al disc`,
-   p:r`أبعاد الأداة تؤثر لما الأداة نفسها تعطي المقاس: drill وend mill وأداة الـ slotter.<br>لا تؤثر في single-point tool ولا في نصف قطر الـ rotary table.<br>العملية $1$: ثقب بالـ drilling.<br>العملية $2$ ($R15$): خراطة أو boring لأنها أكبر من الـ drill ($10\ \mathrm{mm}$).<br>العملية $3$: horizontal milling.<br>العملية $4$: slotter.<br>العملية $5$: vertical milling مع rotary table.<br>ظهر في: $\mathrm{Q2}$.`,
+   p:r`أبعاد الأداة تؤثر لما الأداة نفسها تعطي المقاس: drill وend mill وأداة الـ slotter.<br>لا تؤثر في single-point tool ولا في نصف قطر الـ rotary table.<br>العملية $1$: ثقب بالـ drilling، و$2$ ($R15$): خراطة أو boring لأنها أكبر من الـ drill ($10\ \mathrm{mm}$).<br>العملية $3$: horizontal milling، و$4$: slotter، و$5$: vertical milling مع rotary table.<br>ظهر في: $\mathrm{Q2}$.`,
    tip:r`هذا تجميع من المفاتيح غير الرسمية، فراجعه مع الرسمة في الامتحان.`},
 
   {h:r`أسئلة $\mathrm{Su25}$ المنفردة: HERF وSOD`,
