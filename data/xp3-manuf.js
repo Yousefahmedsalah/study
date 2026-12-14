@@ -531,5 +531,47 @@ window.XP("manuf",[
   r`المركّب بضربة واحدة، والتقدمي بمحطات.<br>الـ stretching مش press work.`
  ]},
 
+{id:"m13",
+ explain:[
+  {h:r`طريقة حل أسئلة تخطيط العمليات`,
+   p:r`لكل عملية اكتب جدولًا: الماكينة، والأداة وكيف تُمسك، وكيف تُمسك القطعة، ومن يعطي $v$ و$s$ و$a$.<br>الهدف أقل عدد ماكينات بترتيب عمليات منطقي.<br>الـ Al disc: قطر $100\ \mathrm{mm}$ وسماكة $30\ \mathrm{mm}$، و٥ عمليات، وأكبر drill $10\ \mathrm{mm}$.<br>ظهر في: $\mathrm{F21,\ Sp22,\ F22,\ Sp23,\ Sp24,\ Su24,\ Su25,\ Su26}$ ($\mathrm{Q1}$) و$\mathrm{Sp23,\ Sp24,\ Su26}$ ($\mathrm{Q2}$).`,
+   tip:r`الرسمة مش موجودة في الملفات، فالترتيب النهائي وأقل عدد ماكينات مش مؤكدين.`},
+
+  {h:r`الجدول: الخراطة والثقب`,
+   p:r`الأسطوانة الخارجية: مخرطة (lathe)، أداة single-point على tool post، القطعة في chuck ثلاثي (للدائري) أو رباعي مستقل (للمربع أو اللامركزي)، والقطعة تدور ($v$)، والتغذية من carriage، والعمق من cross slide.<br>الثقب أكبر من أكبر drill: boring على المخرطة.<br>الثقب والثقب المدرج والملولب: drilling، الأداة (drill، counterbore، tap) تدور وتغذى ($v$ و$s$ من الأداة)، والقطعة في vise أو V-block، وعمق القطع $a=D/2$.<br>ظهر في: $\mathrm{Q1}$.`,
+   tip:r`في الثقب الأداة تعطي $v$ و$s$، وفي الخراطة القطعة تعطي $v$ فقط.`},
+
+  {h:r`الجدول: الفريزة والـ slotter والـ shaper`,
+   p:r`سطحان متوازيان: horizontal milling مع straddle (قاطعان جانبيان على arbor)، القطعة في vise، القاطع يعطي $v$ والطاولة تعطي $s$.<br>الـ slot والأركان المدورة: vertical milling، end mill في collet، وrotary table.<br>الـ keyway أو الـ slot الداخلي: slotter، الأداة تتحرك رأسيًا، وstroke أكبر من طول الـ slot.<br>سطح أو slot مفتوح: shaper (أو planer لو طويل وثقيل).<br>سطح نهائي: surface grinder، magnetic table للفولاذ وvise للألومنيوم.<br>ظهر في: $\mathrm{Q1,\ Q2}$.`,
+   tip:r`الألومنيوم غير مغناطيسي، فالـ vise بدل الـ magnetic table.`},
+
+  {h:r`خطوات الثقوب وقطر الـ tap drill`,
+   p:r`المتدرج المسنن (counterbored threaded) = $3$ خطوات: tap drill ثم counterbore ثم tap، والمتدرج فقط = خطوتان.<br>$$d_{tap}=D-p$$<br>• $d_{tap}$ = قطر الـ tap drill، و$D$ = القطر الاسمي للسن، و$p$ = الخطوة (pitch)، وحدتهم $\mathrm{mm}$.<br>بالعربي: ثقب بقطر أقل من السن بمقدار خطوته.<br>مثال: $\mathrm{M8\times1.25}$ يعطي $6.75\ \mathrm{mm}$.<br>عدد المرور لكل جهة = $\left\lceil\text{الخام لكل جهة}/a_{max}\right\rceil$.`,
+   tip:r`$\mathrm{Q1,\ Q2}$ مأخوذة من الشرائح ومنتجة من ملف الأسئلة (غير رسمية).`},
+
+  {h:r`أبعاد الأداة وعمليات الـ Al disc`,
+   p:r`أبعاد الأداة تؤثر لما الأداة نفسها تعطي المقاس: drill وend mill وأداة الـ slotter.<br>لا تؤثر في single-point tool ولا في نصف قطر الـ rotary table.<br>العملية $1$: ثقب بالـ drilling.<br>العملية $2$ ($R15$): خراطة أو boring لأنها أكبر من الـ drill ($10\ \mathrm{mm}$).<br>العملية $3$: horizontal milling.<br>العملية $4$: slotter.<br>العملية $5$: vertical milling مع rotary table.<br>ظهر في: $\mathrm{Q2}$.`,
+   tip:r`هذا تجميع من المفاتيح غير الرسمية، فراجعه مع الرسمة في الامتحان.`},
+
+  {h:r`أسئلة $\mathrm{Su25}$ المنفردة: HERF وSOD`,
+   p:r`الـ HERF (تشكيل بمعدل طاقة عالٍ): explosive، وelectro-hydraulic، وelectromagnetic.<br>في الـ explosive forming: الشحنة تُوضع تحت الماء على مسافة (stand-off distance) فوق القالب المفرغ.<br>بزيادة الـ SOD ينقص أقصى ضغط وتصير الحمولة أوسع وأكثر انتظامًا.<br>ظهر في: $\mathrm{Su25}$ ($\mathrm{Q4,\ Q5}$).`,
+   tip:r`جواب SOD مستنتج وليس من الشرائح، فراجعه مع المحاضر.`},
+
+  {h:r`ميتالورجيا المساحيق والصب المستمر`,
+   p:r`مخطط الـ powder metallurgy: إنتاج المسحوق، ثم خلط (blending)، ثم ضغط (compaction)، ثم تلبيد (sintering)، ثم عمليات ثانوية وتقييس (sizing).<br>الصب المستمر مع الدرفلة: المصهور في continuous caster ثم hot-rolling stands في خط واحد.<br>ظهر في: $\mathrm{Su25}$ ($\mathrm{Q3,\ Q6}$).`,
+   tip:r`الاتنين غير موجودين في الشرائح، فالجواب للمراجعة.`},
+
+  {h:r`ما لم يُسأل في أي فاينل`,
+   p:r`قوانين التصنيع: $n=\dfrac{1000\,v}{\pi D}$ و$u=s\,n$ و$T=L/u$.<br>• $n$ = عدد الدورات، وحدته $\mathrm{rpm}$، و$v$ = سرعة القطع، وحدتها $\mathrm{m/min}$.<br>• $D$ = القطر، وحدته $\mathrm{mm}$.<br>الـ CNC والـ 3D printing والـ indexing ما ظهروا في أي فاينل، فاحفظ التعريفات فقط.<br>ظهر في: $\mathrm{Q7,\ Q8}$.`,
+   tip:r`أولوية منخفضة جدًا.`}
+ ],
+ summary:[
+  r`لكل عملية: الماكينة والأداة والمسك ومن يعطي $v,s,a$.<br>الهدف أقل عدد ماكينات.`,
+  r`الثقب المدرج المسنن $3$ خطوات.<br>$d_{tap}=D-p$.`,
+  r`ثقب أكبر من أكبر drill: boring.<br>سطحان متوازيان: horizontal milling.`,
+  r`الـ slot الداخلي: slotter.<br>الألومنيوم في vise، مش magnetic table.`,
+  r`HERF: explosive وelectro-hydraulic وelectromagnetic.<br>PM: مسحوق ثم خلط ثم ضغط ثم تلبيد.`
+ ]}
+
 ]);
 })();
