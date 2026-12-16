@@ -830,7 +830,7 @@ function annot(stage,key){
   var glideId=0;
   function stopGlide(){ if(glideId){ cancelAnimationFrame(glideId); glideId=0; } }
   /* ---- تعرّف الأشكال عند تثبيت القلم + ضبط الزوايا + وصل الخطوط ---- */
-  var SNAP_MS=700, ANG_TOL=8, JOIN_D=18;
+  var SNAP_MS=380, ANG_TOL=8, JOIN_D=18;
   function dst(p,q){ return Math.hypot(p[0]-q[0],p[1]-q[1]); }
   function snapAngleVec(a,b){ var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy); if(!L) return b; var ang=Math.atan2(dy,dx)*180/Math.PI, k=Math.round(ang/90)*90, d=Math.abs(ang-k); if(d<=ANG_TOL){ var r=k*Math.PI/180; return [a[0]+L*Math.cos(r),a[1]+L*Math.sin(r)]; } return b; }
   function dp(P,eps){ if(P.length<3) return P.slice(); var a0=P[0], b0=P[P.length-1], idx=-1, dm=0; for(var i=1;i<P.length-1;i++){ var d=Math.abs((b0[0]-a0[0])*(a0[1]-P[i][1])-(a0[0]-P[i][0])*(b0[1]-a0[1]))/(dst(a0,b0)||1); if(d>dm){ dm=d; idx=i; } }
@@ -898,7 +898,7 @@ function annot(stage,key){
         if(selection&&selection.s===i){ var b=bbox(selection.items); if(p[0]>=b.x0&&p[0]<=b.x1&&p[1]>=b.y0&&p[1]<=b.y1){ mv={sx:p[0],sy:p[1],lx:p[0],ly:p[1],tx:0,ty:0}; return; } }
         clearSel(); lasso={s:i,pts:[[p[0],p[1]]]}; return; }
       if(st.tool==="er"){ tgt=i; cur={er:true,del:[]}; erase(p); return; }
-      snapped=false; lastRaw=null; tgt=i; clearRects(); cur={type:"stroke",s:i,tool:st.tool,color:st.color,w:widthFor(st.tool),pts:[p]}; if(e.pointerType==="pen"){ cur.src="pen"; cur._t=[0,0,0]; tiltAdd(e); } data.items.push(cur); grp=[cur]; liveItems=grp; size(); liveSchedule(grp);
+      clearTimeout(snapT); snapT=0; snapPos=null; snapped=false; lastRaw=null; tgt=i; clearRects(); cur={type:"stroke",s:i,tool:st.tool,color:st.color,w:widthFor(st.tool),pts:[p]}; if(e.pointerType==="pen"){ cur.src="pen"; cur._t=[0,0,0]; tiltAdd(e); } data.items.push(cur); grp=[cur]; liveItems=grp; size(); liveSchedule(grp);
     });
     cv.addEventListener("pointermove",function(e){
       if(pinching){ sc0=null; return; }
@@ -954,7 +954,8 @@ function annot(stage,key){
       if(poly.length===3){ poly.push(poly[0]); return poly; }
       return null;
     }
-    function armSnap(){ clearTimeout(snapT); if(!cur||cur.er||cur.tool==="er"||snapped) return; snapT=setTimeout(function(){ if(!cur||cur.pts.length<6||snapped) return; var rc=recognize(cur.pts); if(!rc) return; snapped=true; cur.pts=rc.pts.map(function(q){ return [Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,q[2]!=null?q[2]:(cur.pts[0][2]||.5)]; }); cur.shape=true; cur.kind=rc.type; if(rc.type==="line") joinEnds(cur); liveSchedule(grp); if(navigator.vibrate) try{navigator.vibrate(10);}catch(_e){} },SNAP_MS); }
+    var snapPos=null;
+    function armSnap(){ if(!cur||cur.er||cur.tool==="er"||snapped){ clearTimeout(snapT); return; } if(snapT&&snapPos&&lastRaw&&Math.abs(lastRaw[0]-snapPos[0])+Math.abs(lastRaw[1]-snapPos[1])<7) return; clearTimeout(snapT); snapPos=lastRaw?[lastRaw[0],lastRaw[1]]:null; snapT=setTimeout(function(){ snapT=0; if(!cur||cur.pts.length<4||snapped) return; var pp=cur.pts.slice(); if(lastRaw){ var lq=pp[pp.length-1]; if(Math.abs(lastRaw[0]-lq[0])+Math.abs(lastRaw[1]-lq[1])>0.5) pp.push([lastRaw[0],lastRaw[1],lq[2]]); } var rc=recognize(pp); if(!rc) return; snapped=true; cur.pts=rc.pts.map(function(q){ return [Math.round(q[0]*10)/10,Math.round(q[1]*10)/10,q[2]!=null?q[2]:(cur.pts[0][2]||.5)]; }); cur.shape=true; cur.kind=rc.type; if(rc.type==="line") joinEnds(cur); liveSchedule(grp); if(navigator.vibrate) try{navigator.vibrate(10);}catch(_e){} },SNAP_MS); }
     function tiltAdd(ev){ if(cur&&cur._t&&(ev.tiltX||ev.tiltY)){ cur._t[0]+=ev.tiltX||0; cur._t[1]+=ev.tiltY||0; cur._t[2]++; } }
     function end(e){
       clearTimeout(lpT); if(cur&&cur._t){ if(cur._t[2]) cur.tilt=[Math.round(cur._t[0]/cur._t[2]),Math.round(cur._t[1]/cur._t[2])]; delete cur._t; }
@@ -971,7 +972,7 @@ function annot(stage,key){
         selection=items.length?{s:i,items:items}:null; redraw(i); showSel(); return; }
       if(!cur) return;
       if(cur.er){ if(cur.del.length||(cur.rep&&cur.rep.length)){ undo.push({del:cur.del,rep:cur.rep||[]}); redo=[]; save(); } cur=null; return; }
-      clearTimeout(snapT); if(snapped&&cur.kind==='line') joinEnds(cur); if(!snapped&&lastRaw&&cur.pts.length>1){ var lp=cur.pts[cur.pts.length-1]; if(Math.abs(lastRaw[0]-lp[0])+Math.abs(lastRaw[1]-lp[1])>0.5) cur.pts.push([Math.round(lastRaw[0]*10)/10,Math.round(lastRaw[1]*10)/10,lp[2]]); } snapped=false; lastRaw=null; liveClear(); var done=[]; grp.forEach(function(g){ if(done.indexOf(g.s)<0){ done.push(g.s); redraw(g.s); } }); undo.push(grp.length>1?{adds:grp.slice()}:{add:cur}); redo=[]; save(); cur=null; grp=[]; tgt=i; }
+      clearTimeout(snapT); snapT=0; snapPos=null; if(snapped&&cur.kind==='line') joinEnds(cur); if(!snapped&&lastRaw&&cur.pts.length>1){ var lp=cur.pts[cur.pts.length-1]; if(Math.abs(lastRaw[0]-lp[0])+Math.abs(lastRaw[1]-lp[1])>0.5) cur.pts.push([Math.round(lastRaw[0]*10)/10,Math.round(lastRaw[1]*10)/10,lp[2]]); } snapped=false; lastRaw=null; liveClear(); var done=[]; grp.forEach(function(g){ if(done.indexOf(g.s)<0){ done.push(g.s); redraw(g.s); } }); undo.push(grp.length>1?{adds:grp.slice()}:{add:cur}); redo=[]; save(); cur=null; grp=[]; tgt=i; }
     cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end);
     cv.addEventListener("lostpointercapture",function(e){ if(e.pointerType==="pen"&&cur&&!cur.er) end(e); });
     function dense(pts,step){ var o=[pts[0]]; for(var k=1;k<pts.length;k++){ var A=pts[k-1], B=pts[k], d=Math.hypot(B[0]-A[0],B[1]-A[1]), n=Math.ceil(d/step); for(var m=1;m<n;m++){ var t=m/n; o.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,(A[2]!=null&&B[2]!=null)?A[2]+(B[2]-A[2])*t:A[2]]); } o.push(B); } return o; }
