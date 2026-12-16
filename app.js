@@ -156,7 +156,9 @@ function vCourse(c){
   h+='<h2>المواضيع</h2><div class="card">';
   if(!x.topics.length) h+='<p class="muted">محتوى هالمادة قيد الإعداد.</p>';
   x.topics.forEach(function(t,i){
-    h+='<div class="trow"><button class="chk" data-c="'+c+'" data-t="'+t.id+'" aria-pressed="'+isDone(c,t.id)+'" aria-label="تم">'+(isDone(c,t.id)?"✓":"")+'</button><a href="#topic-'+c+'-'+t.id+'"><b>'+(i+1)+'. '+esc(t.ar)+'</b><br><span class="muted" style="font-size:.88rem">'+esc(t.title)+' · '+esc(t.lec)+' · ~'+t.mins+' دقيقة</span></a>'+(t.pending?'<span class="pill warm">قيد الكتابة</span>':'<span class="pill">جاهز</span>')+shareBtn(c,t)+'</div>';
+    var vn=(t.explain||[]).filter(function(b){return !!b.viz;}).length;
+    var vb=vn?'<span class="pill ix-p" title="رسوم ومحاكيات تفاعلية">🎛️ '+vn+' تفاعلي</span>':'';
+    h+='<div class="trow"><button class="chk" data-c="'+c+'" data-t="'+t.id+'" aria-pressed="'+isDone(c,t.id)+'" aria-label="تم">'+(isDone(c,t.id)?"✓":"")+'</button><a href="#topic-'+c+'-'+t.id+'"><b>'+(i+1)+'. '+esc(t.ar)+'</b><br><span class="muted" style="font-size:.88rem">'+esc(t.title)+' · '+esc(t.lec)+' · ~'+t.mins+' دقيقة</span></a>'+vb+(t.pending?'<span class="pill warm">قيد الكتابة</span>':'<span class="pill">جاهز</span>')+shareBtn(c,t)+'</div>';
   });
   h+='</div>';
   if(x.drive) h+='<p><a href="'+x.drive+'" target="_blank" rel="noopener">فتح مجلد المادة بالدرايف</a></p>';
@@ -173,7 +175,7 @@ function mjBegin(){ if(!(window.MathJax&&MathJax.typesetPromise)){ document.docu
    يمنع انقلاب الأقواس وترتيب "1→2" في العرض وفي ملف PDF المصدّر. يُشغَّل بعد MathJax فقط. */
 function fixBidi(root){ if(!root) return; var AR=/[؀-ۿ]/, RUN=/[(\[]*[A-Za-z0-9][A-Za-z0-9 .,:;'"\-+=\/%°·×→⇒←−()\[\]]*[A-Za-z0-9)\].]|[(\[][A-Za-z0-9]+[)\]]/g;
   var doc=root.ownerDocument, walker=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), nodes=[], n;
-  while((n=walker.nextNode())){ var pn=n.parentNode; if(!pn||(pn.closest&&pn.closest("mjx-container,.lbl,[dir=ltr],[data-bidi],script,style,button,input,textarea"))) continue; if(!/[A-Za-z]/.test(n.nodeValue)) continue; nodes.push(n); }
+  while((n=walker.nextNode())){ var pn=n.parentNode; if(!pn||(pn.closest&&pn.closest("mjx-container,.lbl,[dir=ltr],[data-bidi],script,style,button,input,textarea,.ix-host,.ix-check"))) continue; if(!/[A-Za-z]/.test(n.nodeValue)) continue; nodes.push(n); }
   nodes.forEach(function(tn){ var t=tn.nodeValue, el=tn.parentNode; if(!el) return;
     if(!AR.test(el.textContent)){ if(el.classList&&(el.classList.contains("bl")||el.classList.contains("s-sub")||el.tagName==="SPAN")) el.setAttribute("dir","ltr"); return; }
     var frag=doc.createDocumentFragment(), last=0, m; RUN.lastIndex=0;
@@ -188,7 +190,7 @@ window.typeset=function(root){ try{ if(!(window.MathJax&&MathJax.typesetPromise)
   var vh=window.innerHeight; slides.sort(function(x,y){ function d(s){ var r=s.getBoundingClientRect(); return r.bottom<0?(-r.bottom+vh):(r.top>vh?r.top:0); } return d(x)-d(y); });
   var chunks=[]; for(var k=0;k<slides.length;){ var n=chunks.length?3:2; chunks.push(slides.slice(k,k+n)); k+=n; }
   var gen=(window.__tyGen=(window.__tyGen||0)+1);
-  function store(s){ try{ var st=s.closest(".stage"), nm=st&&st.getAttribute("data-name"); if(!nm) return; var idx=[].indexOf.call(st.querySelectorAll(".slide"),s); var c=s.cloneNode(true); [].forEach.call(c.querySelectorAll("canvas.ann,.bmk,.atx"),function(x){ x.remove(); }); (SLIDECACHE[nm]=SLIDECACHE[nm]||[])[idx]=c.innerHTML; }catch(e){} }
+  function store(s){ try{ var st=s.closest(".stage"), nm=st&&st.getAttribute("data-name"); if(!nm) return; var idx=[].indexOf.call(st.querySelectorAll(".slide"),s); var c=s.cloneNode(true); [].forEach.call(c.querySelectorAll("canvas.ann,.bmk,.atx"),function(x){ x.remove(); }); [].forEach.call(c.querySelectorAll(".ix-host"),function(x){ x.innerHTML=""; x.removeAttribute("data-mounted"); }); [].forEach.call(c.querySelectorAll(".ix-check"),function(x){ x.removeAttribute("data-wired"); [].forEach.call(x.querySelectorAll(".ix-ck-opt"),function(o){ o.classList.remove("right","wrong"); }); var fb=x.querySelector(".ix-ck-fb"); if(fb) fb.hidden=true; }); (SLIDECACHE[nm]=SLIDECACHE[nm]||[])[idx]=c.innerHTML; }catch(e){} }
   function run(q){ if(gen!==window.__tyGen) return; if(q>=chunks.length) return others.length?MathJax.typesetPromise(others).catch(function(){}):null;
     var ch=chunks[q].filter(function(s){ return s.isConnected; }); if(!ch.length) return run(q+1);
     var scr=null, an=null, t0=0; try{ var fsS=document.querySelector(".stage.fs"); scr=fsS||null; var pos=scr?scr.scrollTop:window.scrollY; if(pos>2&&Date.now()-(window.__lt||0)>1200){ for(var ai=0;ai<all.length;ai++){ var el=all[ai]; if(!el.isConnected||ch.indexOf(el)>=0) continue; var rr=el.getBoundingClientRect(); if(rr.height>0&&rr.bottom>(scr?scr.getBoundingClientRect().top:0)+1&&rr.top<window.innerHeight){ an=el; t0=rr.top; break; } } } }catch(_e){}
@@ -205,12 +207,36 @@ function stepsSlides(e,title,figS){
     out.push('<h3 class="st-title">'+title+'</h3>'+g.map(function(s){ return '<div class="bl st"><b>'+esc(s[0])+'</b><div>'+s[1]+'</div></div>'; }).join("")+(last?(figS||'')+'<div class="ansbox">النتيجة: '+e.answer+'</div>':'')); }
   return out;
 }
+function renderExplainSlide(b){
+  var out='<h2 class="s-title">'+esc(b.h)+'</h2>';
+  if(b.lead) out+='<div class="ix-lead">'+b.lead+'</div>';
+  if(b.p) out+=lines(b.p).map(bl).join("");
+  if(b.cards&&b.cards.length){
+    out+='<div class="ix-cards">'+b.cards.map(function(cd){
+      return '<div class="ix-card"'+(cd.c?' style="--cc:'+esc(cd.c)+'"':'')+'>'+(cd.tag?'<span class="ix-ctag">'+cd.tag+'</span>':'')+'<div class="ix-ctitle">'+cd.t+'</div><div class="ix-cdesc">'+cd.d+'</div></div>';
+    }).join("")+'</div>';
+  }
+  if(b.table&&b.table.cols){
+    out+='<div class="ix-tbl-wrap"><table class="ix-tbl"><thead><tr>'+b.table.cols.map(function(h){ return '<th>'+h+'</th>'; }).join("")+'</tr></thead><tbody>'+
+      (b.table.rows||[]).map(function(rw){ return '<tr>'+rw.map(function(cell){ return '<td>'+cell+'</td>'; }).join("")+'</tr>'; }).join("")+
+      '</tbody></table></div>';
+  }
+  if(b.viz) out+='<div class="ix-host" data-viz="'+esc(b.viz)+'"></div>';
+  if(b.w) out+='<hr class="whyhr"><div class="whybox"><b>افهمها أعمق</b>'+lines(b.w).map(bl).join("")+'</div>';
+  if(b.tip) out+='<div class="tipbox">'+b.tip+'</div>';
+  if(b.check){
+    out+='<div class="ix-check" data-ans="'+b.check.ans+'"><div class="ix-ck-h">⚡ اختبر فهمك السريع</div><div class="ix-ck-q">'+b.check.q+'</div><div class="ix-ck-opts">'+
+      b.check.opts.map(function(op,oi){ return '<button type="button" class="ix-ck-opt" data-oi="'+oi+'">'+op+'</button>'; }).join("")+
+      '</div><div class="ix-ck-fb" hidden>'+b.check.why+'</div></div>';
+  }
+  return out;
+}
 function topicSlides(c,t){
   var x=C[c], sl=[];
   var toc=["الشرح"].concat(t.explain.map(function(b){return b.h;})).slice(1).concat(["الملخص بالعربي","أسئلة محلولة ("+t.examples.length+")","جرّب بنفسك ("+t.practice.length+")"]);
   sl.push('<div class="cover"><span class="tag">'+esc(x.code)+' · '+esc(t.lec)+'</span><h1 class="s-title">'+esc(t.ar)+'</h1><div class="s-sub">'+esc(t.title)+'</div><div class="s-dua">بسم الله، اللهم افتح علينا فتح العارفين وارزقنا الفهم والتوفيق</div></div>');
   sl.push('<h2 class="s-title">المحتويات</h2>'+toc.map(bl).join(""));
-  t.explain.forEach(function(b){ sl.push('<h2 class="s-title">'+esc(b.h)+'</h2>'+lines(b.p).map(bl).join("")+(b.w?'<hr class="whyhr"><div class="whybox"><b>افهمها أعمق</b>'+lines(b.w).map(bl).join("")+'</div>':'')+(b.tip?'<div class="tipbox">'+b.tip+'</div>':'')); });
+  t.explain.forEach(function(b){ sl.push(renderExplainSlide(b)); });
   sl.push('<h2 class="s-title">الملخص بالعربي</h2>'+t.summary.map(bl).join(""));
   t.examples.forEach(function(e,i){
     sl.push('<h2 class="s-title">مثال محلول '+(i+1)+'</h2><div class="s-sub">'+esc(e.title)+' <span class="src">('+esc(e.src)+')</span></div><div class="bl" dir="auto">'+e.problem+'</div>'+fig(c,t.id,'e'+i,'q')+'<div class="wspace" aria-hidden="true"></div>');
@@ -238,7 +264,7 @@ function vTopicPage(c,tid){
     view.innerHTML='<div class="stage">'+'<div class="sl-wrap"><section class="slide"><div class="cover"><span class="tag">'+esc(x.code)+' · '+esc(t.lec)+'</span><h1 class="s-title">'+esc(t.ar)+'</h1><div class="s-sub">'+esc(t.title)+'</div><div class="bl">الشرح لسا قيد الكتابة. ادرسه من ملفات الدرايف واسأل Claude عنه.</div><p><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(x.drive||"#")+'">افتح ملفات المادة بالدرايف</a> '+pdfBtns(c,tid,false)+'</p></div></section></div></div>'+nav+'<h2>ملاحظاتي</h2><div id="padhost"></div>';
   } else {
     view.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="muted">'+(idx+1)+' من '+x.topics.length+' · ~'+t.mins+' دقيقة</span><span class="row">'+pdfBtns(c,tid,true)+'<a href="#questions-'+c+'" class="btn ghost sm" style="text-decoration:none">أسئلة المادة</a></span></div>'+mkSlides(topicSlides(c,t),x.code+'-'+t.title)+nav+'<h2>ملاحظاتي على الموضوع</h2><div id="padhost"></div>';
-    wirePractice(view,c,tid); annot(view.querySelector(".stage"),"slides:"+c+":"+tid);
+    wirePractice(view,c,tid); if(window.mountInteractive) window.mountInteractive(view); annot(view.querySelector(".stage"),"slides:"+c+":"+tid);
   }
   document.getElementById("doneBtn").onclick=function(){ toggle(c,tid); vTopicPage(c,tid); };
   mountPad(document.getElementById("padhost"), "topic:"+c+":"+tid, 700);
@@ -622,7 +648,7 @@ function annot(stage,key){
   function loadLib(url,test){ return new Promise(function(res,rej){ if(test()) return res(); var s=document.createElement("script"); s.src=url; s.onload=function(){ res(); }; s.onerror=function(){ rej(new Error("load "+url)); }; document.head.appendChild(s); }); }
   var exporting=false;
   /* المعادلات SVG -> PNG مؤقتاً داخل الصفحة قبل التصوير (يتفادى مشاكل Safari مع SVG في html2canvas) */
-  function rasterMath(slide){ var list=[].slice.call(slide.querySelectorAll("mjx-container > svg, .figbox > svg")), done=[];
+  function rasterMath(slide){ var list=[].slice.call(slide.querySelectorAll("mjx-container > svg, .figbox > svg, .ix-svg-wrap > svg")), done=[];
     function fb(svgEl){ try{ var am=svgEl.parentNode.querySelector("mjx-assistive-mml"), t=am?am.textContent.replace(/\s+/g," ").trim():""; if(!t) return; var sp=document.createElement("span"); sp.className="mjx-png"; sp.dir="ltr"; sp.style.cssText="font-family:'Times New Roman',serif;font-style:italic;font-size:1.05em"; sp.textContent=t; svgEl.parentNode.insertBefore(sp,svgEl); svgEl.style.display="none"; done.push([svgEl,sp]); }catch(e){} }
     return Promise.all(list.map(function(svgEl){ return new Promise(function(res){
       try{ var r=svgEl.getBoundingClientRect(), w=r.width, h=r.height; if(!(w>0&&h>0)){ fb(svgEl); return res(); } var col=getComputedStyle(svgEl.parentNode).color||"#000";

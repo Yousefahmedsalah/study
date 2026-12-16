@@ -596,6 +596,80 @@ canvas.ann-live{pointer-events:none}
 .stage:not(.paper-dark) .slide{background:#fff}.stage.pinching .slide{box-shadow:none!important;filter:none!important}
 .figbox{margin:14px auto;max-width:560px}
 .figbox .fg{width:100%;height:auto;display:block}
+/* ---- بطاقات شرح حديثة ورسومات تفاعلية (Interactive Diagrams & Pedagogy) ---- */
+.ix-lead{position:relative;margin:0 0 18px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#eef6fd 0%,#f5f9ff 100%);border-inline-start:5px solid #1565c0;color:#12263a;font-size:calc(clamp(.98rem,2vw,1.14rem)*var(--ss,1));line-height:1.85;font-weight:600}
+.ix-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:14px 0 18px}
+.ix-card{background:#f8fafc;border:1px solid #d8e2ec;border-top:4px solid var(--cc,#1565c0);border-radius:12px;padding:12px 14px;line-height:1.75}
+.ix-ctag{display:inline-block;font-size:.76rem;font-weight:700;padding:1px 9px;border-radius:999px;background:#e3f0fb;color:#0d47a1;margin-bottom:5px}
+.ix-ctitle{font-weight:800;font-size:1.02rem;color:#0d47a1;margin-bottom:4px}
+.ix-cdesc{font-size:.94rem;color:#1e293b}
+.ix-tbl-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid #d8e2ec;border-radius:12px}
+.ix-tbl{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.65}
+.ix-tbl th{background:#edf4fc;color:#0d47a1;font-weight:800;padding:9px 12px;border-bottom:2px solid #c9dcf2;text-align:start}
+.ix-tbl td{padding:8px 12px;border-bottom:1px solid #e6ecf2;vertical-align:top}
+.ix-tbl tr:last-child td{border-bottom:0}
+.ix-host,.ix-check{position:relative;z-index:2;touch-action:auto;-webkit-user-select:none;user-select:none}
+.ix-host{margin:16px 0 18px}
+.ix-widget{background:#f8fafd;border:1.5px solid #cbd9ea;border-radius:16px;padding:14px 16px;box-shadow:0 3px 14px rgba(15,40,80,.06);color:#16202a}
+.ix-whead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ix-wtitle{font-weight:800;font-size:1rem;color:#0d47a1;display:flex;align-items:center;gap:6px}
+.ix-wbadge{font-size:.74rem;font-weight:700;background:#dbeafe;color:#1d4ed8;padding:2px 9px;border-radius:999px}
+.ix-svg-wrap{background:#fff;border:1px solid #dde6f0;border-radius:12px;padding:8px;margin-bottom:10px;overflow:hidden}
+.ix-svg-wrap svg{display:block;width:100%;height:auto;max-height:300px}
+.ix-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:8px 0}
+.ix-ctrl{background:#fff;border:1px solid #dde6f0;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.ix-ctrl label{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:700;color:#243447}
+.ix-ctrl label span{font-family:var(--f-mono);color:#1565c0;direction:ltr}
+.ix-ctrl input[type=range]{width:100%;accent-color:#1565c0;cursor:pointer;direction:ltr;height:22px}
+.ix-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ix-tab{border:1px solid #c5d5e8;background:#fff;color:#1e3a5f;border-radius:999px;padding:5px 13px;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .15s}
+.ix-tab:hover{border-color:#1565c0;background:#eef5fd}
+.ix-tab.on{background:#1565c0;color:#fff;border-color:#1565c0}
+.ix-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin-top:8px}
+.ix-stat{background:#fff;border:1px solid #dde6f0;border-radius:10px;padding:7px 10px;text-align:center}
+.ix-stat b{display:block;font-family:var(--f-mono);font-size:1rem;color:#0d47a1;direction:ltr}
+.ix-stat span{font-size:.78rem;color:#4b5c6b;font-weight:600}
+.ix-stat.ok b{color:#15803d}.ix-stat.warn b{color:#c2410c}.ix-stat.bad b{color:#b91c1c}
+.ix-note{margin-top:8px;padding:8px 12px;border-radius:9px;background:#edf4fc;color:#1b365d;font-size:.88rem;line-height:1.65;font-weight:600}
+.ix-check{margin:16px 0 4px;padding:12px 14px;border-radius:14px;background:#f4fbf7;border:1.5px solid #b7e1c8;color:#163020}
+.ix-ck-h{font-weight:800;font-size:.9rem;color:#166534;margin-bottom:4px}
+.ix-ck-q{font-weight:700;font-size:.98rem;margin-bottom:8px;line-height:1.7}
+.ix-ck-opts{display:flex;flex-wrap:wrap;gap:7px}
+.ix-ck-opt{border:1.5px solid #b7d7c5;background:#fff;color:#163020;border-radius:10px;padding:6px 13px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .15s}
+.ix-ck-opt:hover{border-color:#15803d;background:#ecfdf3}
+.ix-ck-opt.right{background:#15803d;color:#fff;border-color:#15803d}
+.ix-ck-opt.wrong{background:#dc2626;color:#fff;border-color:#dc2626}
+.ix-ck-fb{margin-top:9px;padding:8px 11px;border-radius:9px;background:#fff;border-inline-start:4px solid #15803d;font-size:.9rem;line-height:1.7;color:#1e293b}
+/* Dark paper theme support */
+.stage.paper-dark .ix-lead{background:#1e2c3a;border-inline-start-color:#7db3ff;color:#e6eef7}
+.stage.paper-dark .ix-card{background:#232830;border-color:#343c47;color:#e6e8ea}
+.stage.paper-dark .ix-ctitle,.stage.paper-dark .ix-wtitle{color:#8cc0ff}
+.stage.paper-dark .ix-cdesc{color:#cfd6df}
+.stage.paper-dark .ix-ctag,.stage.paper-dark .ix-wbadge{background:#263952;color:#9cc9ff}
+.stage.paper-dark .ix-tbl-wrap{border-color:#343c47}
+.stage.paper-dark .ix-tbl th{background:#232d3b;color:#8cc0ff;border-bottom-color:#384659}
+.stage.paper-dark .ix-tbl td{border-bottom-color:#2e3540;color:#e6e8ea}
+.stage.paper-dark .ix-widget{background:#22272e;border-color:#364150;color:#e6e8ea}
+.stage.paper-dark .ix-svg-wrap{background:#f8fafc;border-color:#3a4658}
+.stage.paper-dark .ix-ctrl,.stage.paper-dark .ix-stat{background:#191d22;border-color:#323b47;color:#e6e8ea}
+.stage.paper-dark .ix-ctrl label,.stage.paper-dark .ix-stat span{color:#b6c2cf}
+.stage.paper-dark .ix-ctrl label span,.stage.paper-dark .ix-stat b{color:#7db3ff}
+.stage.paper-dark .ix-tab{background:#1c2128;border-color:#374252;color:#d0dae5}
+.stage.paper-dark .ix-tab.on{background:#2d7ff9;color:#fff;border-color:#2d7ff9}
+.stage.paper-dark .ix-note{background:#1e2b3a;color:#d4e4f7}
+.stage.paper-dark .ix-check{background:#1a2b22;border-color:#2b543d;color:#d9f2e3}
+.stage.paper-dark .ix-ck-h{color:#7ee2a8}
+.stage.paper-dark .ix-ck-opt{background:#152019;border-color:#2f5942;color:#e2f5ea}
+.stage.paper-dark .ix-ck-fb{background:#152019;color:#d6e5dc;border-inline-start-color:#4ade80}
+.stage.paper-cream .ix-widget{background:#faf4e6;border-color:#dfd2b5}
+.stage.paper-cream .ix-lead{background:#f2ead6}
+.stage.paper-cream .ix-card{background:#faf4e6;border-color:#e2d7be}
+.pill.ix-p{background:#e3f0fb;color:#1565c0;white-space:nowrap}
+:root[data-theme="dark"] .pill.ix-p{background:#1e344d;color:#8cc0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.ix-p{background:#1e344d;color:#8cc0ff}}
+.stage.exporting .ix-wbadge,.stage.exporting .ix-ctrls{display:none!important}
+.stage.exporting .ix-widget{box-shadow:none}
+@media (max-width:560px){.ix-widget{padding:11px 10px;border-radius:12px}.ix-cards{grid-template-columns:1fr}.ix-readout{grid-template-columns:repeat(2,1fr)}}
 </style>
 
 <div class="wrap" dir="rtl" lang="ar">
@@ -664,12 +738,22 @@ canvas.ann-live{pointer-events:none}
 <script src="data/xp4-why-elec.js?v=20261209zg"></script>
 <script src="data/xp4-why-diffeq.js?v=20261209zg"></script>
 <script src="data/xp4-why-manuf.js?v=20261209zg"></script>
+<script src="data/interactive.js?v=20261216v4"></script>
+<script src="data/ix-elec.js?v=20261216v4"></script>
+<script src="data/ix-mom.js?v=20261216v4"></script>
+<script src="data/ix-diffeq.js?v=20261216v4"></script>
+<script src="data/ix-manuf.js?v=20261216v4"></script>
+<script src="data/v2-thermal.js?v=20261216v4"></script>
+<script src="data/v2-elec.js?v=20261216v4"></script>
+<script src="data/v2-mom.js?v=20261216v4"></script>
+<script src="data/v2-diffeq.js?v=20261216v4"></script>
+<script src="data/v2-manuf.js?v=20261216v4"></script>
 <script src="data/pdfs.js?v=20261209zg"></script>
 <script src="data/qbank.js?v=20261209zg"></script>
 <script src="data/figs-mom.js?v=20261209zg"></script>
 <script src="data/figs-ci.js?v=20261209zg"></script>
-<script src="extras.js?v=20261209zg"></script>
-<script>window.APP_VER="20261209zg";</script>
-<script src="app.js?v=20261216sn"></script>
+<script src="extras.js?v=20261216v4"></script>
+<script>window.APP_VER="20261216v4";</script>
+<script src="app.js?v=20261216v4"></script>
 
 <script>["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script></body></html>

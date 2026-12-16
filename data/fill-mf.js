@@ -187,7 +187,7 @@ window.FILL("manuf",[
    steps:[["① تحليل","كمية كبيرة، شكل بسيط، مادة فولاذ."],["② اختيار","طرق بارد (cold heading) للرأس + درفلة خيوط (thread rolling)."],["③ تبرير","لا هدر مادة تقريباً، ألياف مستمرة وقوة أعلى، إنتاج سريع، مقارنة بالخراطة بزمن وهدر أكبر."]],answer:"Cold heading + thread rolling"}
  ],
  practice:[
-  {q:"A shaft is required to have a keyway slot of $8\times4\,\text{mm}$ and $400\,\text{mm}$ length. Which machine do you choose and why? (see Spring 2023 midterm)",src:"Past midterm (Spring 2023)",ans:"فريزة أفقية بقاطع جانبي ووجهي أو فريزة رأسية بـ end mill؛ والقطعة تُثبّت بين مركزين أو بـ vise على الطاولة."},
+  {q:"A shaft is required to have a keyway slot of $8\\times4\\,\\text{mm}$ and $400\\,\\text{mm}$ length. Which machine do you choose and why? (see Spring 2023 midterm)",src:"Past midterm (Spring 2023)",ans:"فريزة أفقية بقاطع جانبي ووجهي أو فريزة رأسية بـ end mill؛ والقطعة تُثبّت بين مركزين أو بـ vise على الطاولة."},
   {q:"Solve the mixed questions in the question file (13).",src:"Past exams",ans:"راجع ملف الأسئلة 13."}
  ]}
 ]);

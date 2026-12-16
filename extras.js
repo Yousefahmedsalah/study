@@ -33,7 +33,17 @@ function cards(){
     var lab=t.ar||t.title;
     (t.practice||[]).forEach(function(p,i){ out.push({id:c+":"+t.id+":p"+i,c:c,t:t.id,kind:"q",label:lab,front:p.q,back:p.ans||"",src:p.src||""}); });
     (t.examples||[]).forEach(function(e,i){ var back=(e.steps||[]).map(function(s){ return "<div class='cstep'><b>"+s[0]+"</b> "+s[1]+"</div>"; }).join("")+(e.answer?"<div class='cstep'><b>Answer</b> "+e.answer+"</div>":""); out.push({id:c+":"+t.id+":e"+i,c:c,t:t.id,kind:"q",label:lab,front:e.problem,back:back,src:e.src||e.title||""}); });
-    (t.explain||[]).forEach(function(x,i){ if(!x.p) return; out.push({id:c+":"+t.id+":x"+i,c:c,t:t.id,kind:"c",label:lab,front:"<span class='cq'>اشرح وتذكّر:</span> <b>"+x.h+"</b>",back:x.p,src:t.title}); });
+    (t.explain||[]).forEach(function(x,i){
+      var parts=[];
+      if(x.lead) parts.push("<div class='cstep'>"+x.lead+"</div>");
+      if(x.p) parts.push("<div class='cstep'>"+x.p+"</div>");
+      if(x.cards&&x.cards.length) parts.push(x.cards.map(function(cd){ return "<div class='cstep'><b>"+cd.t+":</b> "+cd.d+"</div>"; }).join(""));
+      if(parts.length) out.push({id:c+":"+t.id+":x"+i,c:c,t:t.id,kind:"c",label:lab,front:"<span class='cq'>اشرح وتذكّر:</span> <b>"+x.h+"</b>",back:parts.join(""),src:t.title});
+      if(x.check&&x.check.q&&x.check.opts){
+        var ansTxt=x.check.opts[x.check.ans]||"";
+        out.push({id:c+":"+t.id+":ck"+i,c:c,t:t.id,kind:"c",label:lab,front:"<span class='cq'>اختبار سريع:</span> "+x.check.q,back:"<div class='cstep'><b>الإجابة الصحيحة:</b> "+ansTxt+"</div><div class='cstep'>"+(x.check.why||"")+"</div>",src:t.title});
+      }
+    });
   }); });
   cardCache=out; return out;
 }
@@ -112,7 +122,14 @@ function jumpTo(h,i){ window.__jump=i; if(location.hash==="#"+h) B().route(); el
 var idx=null;
 function buildIdx(){ if(idx) return idx; var b=B(); idx=[];
   b.ORDER.forEach(function(c){ b.C[c].topics.forEach(function(t){ var f=[]; function add(w,txt){ txt=plain(txt); if(txt) f.push({w:w,t:txt,n:norm(txt)}); }
-    add(6,t.title); add(6,t.ar); (t.explain||[]).forEach(function(x){ add(4,x.h); add(2,x.p); }); (t.summary||[]).forEach(function(x){ add(2,x); });
+    add(6,t.title); add(6,t.ar);
+    (t.explain||[]).forEach(function(x){
+      add(4,x.h); add(3,x.lead); add(2,x.p); add(2,x.w); add(2,x.tip);
+      if(x.cards) x.cards.forEach(function(cd){ add(3,cd.t); add(2,cd.d); });
+      if(x.table){ (x.table.cols||[]).forEach(function(cl){ add(2,cl); }); (x.table.rows||[]).forEach(function(rw){ rw.forEach(function(cl){ add(1,cl); }); }); }
+      if(x.check){ add(2,x.check.q); add(1,x.check.why); }
+    });
+    (t.summary||[]).forEach(function(x){ add(2,x); });
     (t.examples||[]).forEach(function(e){ add(3,e.title); add(2,e.problem); (e.steps||[]).forEach(function(s){ add(1,s[1]); }); }); (t.practice||[]).forEach(function(p){ add(2,p.q); add(1,p.ans); });
     idx.push({c:c,t:t.id,title:t.ar||t.title,sub:t.title,f:f}); }); });
   ((window.PDFS)||{}) && Object.keys(window.PDFS||{}).forEach(function(c){ (window.PDFS[c]||[]).forEach(function(p){ if(!p.file) return; var tx=(p.ar||"")+" "+(p.ts||p.t||""); idx.push({pdf:p.file,c:c,title:(p.ar||p.file),sub:"ملف أسئلة",f:[{w:6,t:tx,n:norm(tx)}]}); }); });
